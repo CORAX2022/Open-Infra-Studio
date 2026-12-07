@@ -144,6 +144,10 @@ macro_rules! tr_format {
 /// the number before the noun, or a location before the verb. Static labels
 /// keep going through `tr`, and messages whose Chinese is a literal copy of
 /// the English keep going through `tr_format`.
+///
+/// Positional arguments only: the pattern takes `$args:expr`, so a named
+/// argument such as `scale = 1` does not match and the templates would report
+/// "unused formatting arguments". Number the placeholders (`{0}`, `{1}`).
 macro_rules! tr_fmt {
     ($nl:literal, $en:literal, $zh:literal $(, $args:expr)* $(,)?) => {
         match $crate::lang::current() {

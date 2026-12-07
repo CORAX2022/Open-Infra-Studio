@@ -719,9 +719,24 @@ pub fn draw(site: &Site, opt: &NlcsOptions, info: &SheetInfo, source: Option<&Le
         bridge::append_entities(label, Some("Tekenblad"), entities, &[]).map(|handles| handles.len())
     })?;
     let mut msg = if shown < total {
-        format!("Tekenblad {paper} liggend, schaal 1:{} — {n} elementen, legenda met {shown} van {total} lagen (de rest past niet in de kolom).", opt.scale)
+        tr_fmt!(
+            "Tekenblad {paper} liggend, schaal 1:{0} — {1} elementen, legenda met {2} van {3} lagen (de rest past niet in de kolom).",
+            "Sheet {paper} landscape, scale 1:{0} — {1} elements, legend with {2} of {3} layers (the rest does not fit the column).",
+            "已生成图幅 {paper} 横版，比例 1:{0} — {1} 个图元，图例含 {2} / {3} 个图层（其余放不进图例栏）。",
+            opt.scale,
+            n,
+            shown,
+            total
+        )
     } else {
-        format!("Tekenblad {paper} liggend, schaal 1:{} — {n} elementen, legenda met {shown} lagen.", opt.scale)
+        tr_fmt!(
+            "Tekenblad {paper} liggend, schaal 1:{0} — {1} elementen, legenda met {2} lagen.",
+            "Sheet {paper} landscape, scale 1:{0} — {1} elements, legend with {2} layers.",
+            "已生成图幅 {paper} 横版，比例 1:{0} — {1} 个图元，图例含 {2} 个图层。",
+            opt.scale,
+            n,
+            shown
+        )
     };
     if let Some(note) = drawn.note {
         msg.push(' ');
