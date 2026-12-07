@@ -56,6 +56,58 @@ pub fn group_name(code: &str) -> &'static str {
     GROUPS.lines().skip(1).find_map(|l| l.split_once('\t').filter(|(c, _)| *c == code).map(|(_, d)| d.trim())).unwrap_or("")
 }
 
+/// Chinese wording for a main group, for sheets drawn in Chinese.
+///
+/// The codes are NLCS's; only the wording changes, so a Chinese sheet still
+/// reads as NLCS layers and can be handed back to a Dutch project.
+pub fn group_name_zh(code: &str) -> Option<&'static str> {
+    Some(match code {
+        "ZZ" => "所有主组",
+        "KG" => "地籍信息与边界",
+        "KL" => "管线与电缆",
+        "KW" => "工程构筑物",
+        "MO" => "环境与勘察",
+        "OB" => "岸坡与地面防护",
+        "OG" => "地下",
+        "RI" => "排水",
+        "VH" => "路面硬化",
+        "VV" => "航道交通设施",
+        "VW" => "道路交通设施",
+        "AL" => "通用",
+        "WH" => "水系统",
+        "BC" => "混凝土结构",
+        "FC" => "基础结构",
+        "GC" => "挡土结构",
+        "HC" => "木结构",
+        "HU" => "辅助结构",
+        "MC" => "机械结构",
+        "SC" => "钢结构",
+        "KC" => "塑料结构",
+        "MW" => "砌体",
+        "AM" => "轴线与测量",
+        "IW" => "道路附属设施",
+        "IV" => "航道附属设施",
+        "OV" => "公共照明",
+        "BV" => "护栏设施",
+        "FV" => "动物通道设施",
+        "GK" => "堤防",
+        "GR" => "绿化",
+        "GW" => "土方工程",
+        "IE" => "场地小品",
+        _ => return None,
+    })
+}
+
+/// Group heading in the current interface language.
+pub fn group_label(code: &str) -> String {
+    if crate::lang::current() == crate::lang::Lang::Zh {
+        if let Some(zh) = group_name_zh(code) {
+            return zh.to_string();
+        }
+    }
+    group_name(code).to_string()
+}
+
 /// An object name for people: "GESLOTENVERHARDING_ASFALT" → "Geslotenverharding asfalt".
 pub fn humanize(name: &str) -> String {
     let lower = name.replace('_', " ").to_lowercase();
@@ -620,6 +672,29 @@ pub fn imkl_rgb(thema: &str) -> (u8, u8, u8) {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn every_group_has_a_chinese_wording() {
+        let codes: Vec<&str> = GROUPS
+            .lines()
+            .skip(1)
+            .filter_map(|l| l.split_once('\t').map(|(c, _)| c))
+            .collect();
+        assert!(codes.len() > 25, "groups.tsv 解析异常: {}", codes.len());
+        for code in codes {
+            assert!(
+                group_name_zh(code).is_some(),
+                "分组 {code} 缺中文名，图例会露出荷兰文"
+            );
+        }
+    }
+
+    #[test]
+    fn group_label_falls_back_for_unknown_codes() {
+        assert_eq!(group_label("XX"), "");
+    }
+
     use super::*;
 
     #[test]

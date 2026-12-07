@@ -1125,7 +1125,7 @@ fn legend(s: &mut Sheet, drawn: &[Layer], x0: f64, x1: f64, y0: f64, y1: f64) ->
     let mut shown = 0;
     for slot in &slots {
         match slot {
-            Slot::Heading(x, y, g) => s.text("LEGENDA", *x, *y, &clip(&format!("{g} — {}", nlcs::group_name(g)), heading_chars), 2.5, true),
+            Slot::Heading(x, y, g) => s.text("LEGENDA", *x, *y, &clip(&format!("{g} — {}", nlcs::group_label(g)), heading_chars), 2.5, true),
             Slot::Layer(x, y, i) => {
                 s.sample(layers[*i], *x, *y);
                 s.text("LEGENDA", x + 16.0, *y, &texts[*i], 1.8, true);
