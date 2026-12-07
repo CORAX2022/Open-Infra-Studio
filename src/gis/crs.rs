@@ -41,7 +41,73 @@ const BUILTIN: &[(&str, &str, &str, &str)] = &[
      "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 +x_0=2600000 +y_0=1200000 +ellps=bessel +towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs"),
     ("EPSG:2154", "RGF93 / Lambert-93", "Frankrijk",
      "+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs"),
+    ("EPSG:4490", "CGCS2000 (lat/lon)", "中国",
+     "+proj=longlat +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +no_defs"),
 ];
+
+/// CGCS2000 Gauss-Kruger zones (3° and 6°), with and without the zone number
+/// in the easting. EPSG 4491–4501 (6° zone), 4502–4512 (6° CM),
+/// 4513–4533 (3° zone), 4534–4554 (3° CM).
+fn cgcs2000_zones() -> Vec<CrsInfo> {
+    const ELLPS: &str = "+ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs";
+    let mut v = Vec::with_capacity(64);
+    let mut zone = |i: usize, step: f64, z0: u32, code_cm: u32, code_z: u32, label: &str| {
+        let cm = 75.0 + step * i as f64;
+        let n = z0 + i as u32;
+        let e0 = n as f64 * 1_000_000.0 + 500_000.0;
+        v.push(CrsInfo {
+            code: format!("EPSG:{}", code_cm + i as u32),
+            name: format!("CGCS2000 / {label} CM {cm}E"),
+            region: "中国".into(),
+            proj4: format!(
+                "+proj=tmerc +lat_0=0 +lon_0={cm} +k=0.9999 +x_0=500000 +y_0=0 {ELLPS}"
+            ),
+        });
+        v.push(CrsInfo {
+            code: format!("EPSG:{}", code_z + i as u32),
+            name: format!("CGCS2000 / {label} zone {n}"),
+            region: "中国".into(),
+            proj4: format!(
+                "+proj=tmerc +lat_0=0 +lon_0={cm} +k=0.9999 +x_0={e0} +y_0=0 {ELLPS}"
+            ),
+        });
+    };
+    for i in 0..21 {
+        zone(i, 3.0, 25, 4534, 4513, "3-degree Gauss-Kruger");
+    }
+    // 6° bands use k = 0.9996 and their own code block.
+    let mut zone6 = |i: usize| {
+        let cm = 75.0 + 6.0 * i as f64;
+        let n = 13 + i as u32;
+        let e0 = n as f64 * 1_000_000.0 + 500_000.0;
+        v.push(CrsInfo {
+            code: format!("EPSG:{}", 4502 + i as u32),
+            name: format!("CGCS2000 / 6-degree Gauss-Kruger CM {cm}E"),
+            region: "中国".into(),
+            proj4: format!(
+                "+proj=tmerc +lat_0=0 +lon_0={cm} +k=0.9996 +x_0=500000 +y_0=0 {ELLPS}"
+            ),
+        });
+        v.push(CrsInfo {
+            code: format!("EPSG:{}", 4491 + i as u32),
+            name: format!("CGCS2000 / 6-degree Gauss-Kruger zone {n}"),
+            region: "中国".into(),
+            proj4: format!(
+                "+proj=tmerc +lat_0=0 +lon_0={cm} +k=0.9996 +x_0={e0} +y_0=0 {ELLPS}"
+            ),
+        });
+    };
+    for i in 0..11 {
+        zone6(i);
+    }
+    v
+}
+
+/// CGCS2000 3-degree Gauss-Kruger CM code for a longitude (zone 25–45).
+pub fn cn_gk_code(lon: f64) -> String {
+    let zone = ((lon + 1.5) / 3.0).floor().clamp(25.0, 45.0) as u32;
+    format!("EPSG:{}", 4534 + (zone - 25))
+}
 
 fn registry() -> &'static Mutex<HashMap<String, CrsInfo>> {
     static REG: OnceLock<Mutex<HashMap<String, CrsInfo>>> = OnceLock::new();
@@ -49,6 +115,9 @@ fn registry() -> &'static Mutex<HashMap<String, CrsInfo>> {
         let mut m = HashMap::new();
         for (code, name, region, proj4) in BUILTIN {
             m.insert(code.to_string(), CrsInfo { code: code.to_string(), name: name.to_string(), region: region.to_string(), proj4: proj4.to_string() });
+        }
+        for info in cgcs2000_zones() {
+            m.insert(info.code.clone(), info);
         }
         Mutex::new(m)
     })
@@ -112,6 +181,7 @@ pub fn suggest_for(country: &str, lon: f64, lat: f64) -> String {
         "gb" => "EPSG:27700".into(),
         "ch" | "li" => "EPSG:2056".into(),
         "fr" => "EPSG:2154".into(),
+        "cn" => cn_gk_code(lon),
         "" => suggest(lon, lat),
         _ => utm_code_for(lon, lat),
     }
@@ -471,4 +541,15 @@ mod tests {
         assert_eq!(normalize("CRS:84"), "EPSG:4326");
         assert_eq!(normalize("3857"), "EPSG:3857");
     }
+
+#[test]
+fn china_uses_cgcs2000_gauss_kruger() {
+    assert_eq!(cn_gk_code(116.3975), "EPSG:4548");
+    assert_eq!(cn_gk_code(87.6), "EPSG:4538");
+    let info = known("EPSG:4548").expect("4548");
+    assert!(info.proj4.contains("+lon_0=117"), "{}", info.proj4);
+    assert!(info.proj4.contains("+k=0.9999"));
+    assert_eq!(suggest_for("cn", 116.3975, 39.9087), "EPSG:4548");
+    assert_eq!(known("EPSG:4490").expect("4490").region, "中国");
+}
 }

@@ -105,7 +105,47 @@ pub struct WorldPreset {
 
 pub fn world() -> &'static [WorldPreset] {
     static W: std::sync::OnceLock<Vec<WorldPreset>> = std::sync::OnceLock::new();
-    W.get_or_init(|| serde_json::from_str(include_str!("../../assets/servers/world.json")).unwrap_or_default())
+    W.get_or_init(|| {
+        let mut v: Vec<WorldPreset> = serde_json::from_str(include_str!(
+            "../../assets/servers/world.json"
+        ))
+        .unwrap_or_default();
+        // Services that need a personal access key carry `{tk}` in their URL;
+        // show them only when a key is configured.
+        let key = tianditu_key();
+        v.retain_mut(|p| {
+            if !p.url.contains("{tk}") {
+                return true;
+            }
+            match key.as_deref() {
+                Some(k) => {
+                    p.url = p.url.replace("{tk}", k);
+                    true
+                }
+                None => false,
+            }
+        });
+        v
+    })
+}
+
+/// 天地图 access key, from `tianditu_key` in open-infra's settings.json or the
+/// `TIANDITU_KEY` environment variable. Deliberately never stored in the repo.
+pub fn tianditu_key() -> Option<String> {
+    let clean = |s: &str| {
+        let s = s.trim().to_string();
+        (!s.is_empty()).then_some(s)
+    };
+    if let Ok(k) = std::env::var("TIANDITU_KEY") {
+        if let Some(k) = clean(&k) {
+            return Some(k);
+        }
+    }
+    let text = std::fs::read_to_string(crate::settings::path()).ok()?;
+    let json: serde_json::Value = serde_json::from_str(&text).ok()?;
+    json.get("tianditu_key")
+        .and_then(|v| v.as_str())
+        .and_then(clean)
 }
 
 /// Country code of a worldwide preset (`DE`, `GLOBAL`, ...).
@@ -293,4 +333,25 @@ pub fn tijdreis(year: u32) -> MapServer {
     );
     s.max_zoom = None;
     s
+
+}
+
+#[test]
+fn world_presets_never_expose_an_unfilled_key() {
+    for p in world() {
+        assert!(!p.url.contains("{tk}"), "{} still has a placeholder", p.id);
+    }
+}
+
+#[test]
+fn china_presets_carry_the_tianditu_key_placeholder() {
+    let raw = include_str!("../../assets/servers/world.json");
+    let list: Vec<WorldPreset> = serde_json::from_str(raw).unwrap();
+    let cn: Vec<&WorldPreset> = list.iter().filter(|p| p.country == "CN").collect();
+    assert_eq!(cn.len(), 5, "expected five 天地图 presets");
+    for p in cn {
+        assert!(p.url.contains("t{s}.tianditu.gov.cn"), "{}", p.id);
+        assert!(p.url.contains("{tk}"), "{}", p.id);
+        assert!(p.bbox.is_some(), "{}", p.id);
+    }
 }

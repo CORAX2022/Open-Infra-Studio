@@ -59,9 +59,20 @@ impl Site {
     pub fn for_region(region:crate::localisation::Region)->Self {
         let mut site=Self::default();site.region=region;
         if region!=crate::localisation::Region::Netherlands {
-            let (lon,lat)=if region==crate::localisation::Region::UnitedStates {(-77.0365,38.8977)}else{(0.,0.)};
-            site.lon=lon;site.lat=lat;site.label="Project location".into();
-            site.crs=super::crs::suggest(lon,lat);site.reproject_origin();
+            let (lon,lat)=match region {
+                crate::localisation::Region::UnitedStates => (-77.0365,38.8977),
+                crate::localisation::Region::China => (116.3975,39.9087),
+                _ => (0.,0.),
+            };
+            site.lon=lon;site.lat=lat;site.label=match region {
+                crate::localisation::Region::China => "项目位置".into(),
+                _ => "Project location".into(),
+            };
+            site.crs = match region {
+                crate::localisation::Region::China => super::crs::suggest_for("cn", lon, lat),
+                _ => super::crs::suggest(lon, lat),
+            };
+            site.reproject_origin();
         }
         site
     }
@@ -213,5 +224,12 @@ mod tests {
         s.absolute = false;
         assert_eq!(s.to_drawing([136_110.0, 455_905.0], 1000.0), [10_000.0, 5_000.0]);
         assert_eq!(s.from_drawing([10_000.0, 5_000.0], 1000.0), [136_110.0, 455_905.0]);
+    }
+
+    #[test]
+    fn china_site_defaults_to_cgcs2000() {
+        let cn = Site::for_region(crate::localisation::Region::China);
+        assert_eq!(cn.crs, "EPSG:4548");
+        assert_eq!(cn.label, "项目位置");
     }
 }

@@ -710,4 +710,19 @@ mod tests {
         assert_eq!(p.support, Support::Unsupported);
         assert_eq!(crs_plan(ServerKind::Xyz, &[], "EPSG:28992").request, "EPSG:3857");
     }
+
+    #[test]
+    fn china_region_offers_the_tianditu_sources() {
+        let services = all();
+        let query = Query {
+            countries: crate::localisation::Region::China.countries(),
+            ..Default::default()
+        };
+        let result = ids(&services, &query);
+        let cn = result.iter().filter(|i| i.as_str().starts_with("w-cn-tianditu-")).count();
+        let expected = if crate::gis::servers::tianditu_key().is_some() { 5 } else { 0 };
+        assert_eq!(cn, expected, "天地图 entries follow the configured key");
+        assert!(!result.iter().any(|i| i.as_str().starts_with("nl-")));
+        assert!(result.iter().any(|i| i.as_str().starts_with("w-global-")));
+    }
 }

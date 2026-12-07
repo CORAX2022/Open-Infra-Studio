@@ -637,8 +637,9 @@ fn save_wms_mosaic(img: &RgbaImage, layer: &str, out_dir: &Path, jpeg: bool) -> 
 const ORIGIN: f64 = std::f64::consts::PI * 6_378_137.0;
 const MAX_TILES: u32 = 64;
 
-/// A tile URL from a template: `{z}`, `{x}`, `{y}`, `{-y}` (TMS row order)
-/// and `{q}` (Bing quadkey), the placeholders QGIS writes for XYZ connections.
+/// A tile URL from a template: `{z}`, `{x}`, `{y}`, `{-y}` (TMS row order),
+/// `{q}` (Bing quadkey) and `{s}` (mirror subdomain), the placeholders QGIS
+/// writes for XYZ connections.
 pub fn tile_url(template: &str, z: i32, x: i64, y: i64) -> String {
     let quadkey = || {
         (1..=z)
@@ -650,6 +651,9 @@ pub fn tile_url(template: &str, z: i32, x: i64, y: i64) -> String {
             .collect::<String>()
     };
     let mut url = template.replace("{z}", &z.to_string()).replace("{x}", &x.to_string());
+    if url.contains("{s}") {
+        url = url.replace("{s}", &subdomain(template));
+    }
     if url.contains("{-y}") {
         url = url.replace("{-y}", &((1i64 << z) - 1 - y).to_string());
     }
@@ -657,6 +661,26 @@ pub fn tile_url(template: &str, z: i32, x: i64, y: i64) -> String {
         url = url.replace("{q}", &quadkey());
     }
     url.replace("{y}", &y.to_string())
+}
+
+/// Request counter behind `{s}`: every tile asks the next mirror, so a
+/// screenful is spread over all of them instead of queueing behind one.
+static MIRROR: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// The `{s}` value for the next request. Templates written as `t{s}.` (天地图
+/// `t0`–`t7`) get a digit, every other `{s}` template gets `a`–`c`, the usual
+/// spelling of `a/b/c` tile mirrors.
+pub fn subdomain(template: &str) -> String {
+    subdomain_at(template, MIRROR.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
+}
+
+/// `{s}` for an explicit request number; the counter is only a convenience.
+pub fn subdomain_at(template: &str, n: usize) -> String {
+    if template.contains("t{s}.") {
+        (n % 8).to_string()
+    } else {
+        char::from(b'a' + (n % 3) as u8).to_string()
+    }
 }
 
 /// The zoom level is below what the server provides (QGIS `zmin`).
@@ -1983,4 +2007,44 @@ pub fn preview_xyz(site: &Site, server: &MapServer) -> Result<Preview, String> {
     }
     let b = [x0 as f64 * size - ORIGIN, ORIGIN - (y1 + 1) as f64 * size, (x1 + 1) as f64 * size - ORIGIN, ORIGIN - y0 as f64 * size];
     Ok(Preview { size: [canvas.width() as usize, canvas.height() as usize], rgba: canvas.into_raw(), corners: corners_lonlat(b, "EPSG:3857")? })
+}
+
+#[cfg(test)]
+mod cn_subdomain_tests {
+    use super::*;
+
+    #[test]
+    fn tianditu_cycles_t0_to_t7() {
+        let tpl = "https://t{s}.tianditu.gov.cn/DataServer?T=vec_w&x={x}&y={y}&l={z}&tk=K";
+        let seen: std::collections::BTreeSet<String> = (0..8).map(|n| subdomain_at(tpl, n)).collect();
+        assert_eq!(seen.len(), 8, "{seen:?}");
+        assert_eq!(seen.iter().next().unwrap(), "0");
+        assert!(seen.iter().all(|d| d.parse::<u8>().is_ok()));
+    }
+
+    #[test]
+    fn other_mirror_sources_get_a_to_c() {
+        let tpl = "https://{s}.tile.example/{z}/{x}/{y}.png";
+        let seen: std::collections::BTreeSet<String> = (0..6).map(|n| subdomain_at(tpl, n)).collect();
+        let want: std::collections::BTreeSet<String> =
+            ["a", "b", "c"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(seen, want, "{seen:?}");
+    }
+
+    #[test]
+    fn the_counter_advances_with_every_request() {
+        let tpl = "https://t{s}.tianditu.gov.cn/x/{z}/{x}/{y}.png";
+        let first = subdomain(tpl);
+        let second = subdomain(tpl);
+        assert_ne!(first, second, "two requests must not share one mirror");
+    }
+
+    #[test]
+    fn tile_url_fills_every_placeholder() {
+        let url = tile_url("https://t{s}.tianditu.gov.cn/x?T=vec_w&x={x}&y={y}&l={z}", 3, 4, 2);
+        assert!(!url.contains('{'), "{url}");
+        assert!(url.contains("&x=4&y=2&l=3"), "{url}");
+        assert!(url.starts_with("https://t") && url.contains(".tianditu.gov.cn/x?"));
+        assert_eq!(tile_url("https://t/x/{z}/{x}/{y}.png", 3, 4, 2), "https://t/x/3/4/2.png");
+    }
 }

@@ -172,7 +172,7 @@ fn xyz_problems(url: &str) -> Vec<String> {
     while let Some(start) = rest.find('{') {
         let Some(len) = rest[start..].find('}') else { break };
         let token = &rest[start..start + len + 1];
-        if !matches!(token, "{z}" | "{x}" | "{y}" | "{-y}" | "{q}") {
+        if !matches!(token, "{z}" | "{x}" | "{y}" | "{-y}" | "{q}" | "{s}") {
             out.push(format!("{} {token}", tr("onbekende plaatshouder", "unknown placeholder")));
         }
         rest = &rest[start + len + 1..];
@@ -292,7 +292,7 @@ mod tests {
         assert!(c[0].importable());
         assert_eq!((c[1].server.min_zoom, c[1].server.max_zoom), (Some(6), Some(16)));
         assert!(c[1].importable(), "{{-y}} is supported");
-        assert!(c[2].blocking.iter().any(|b| b.contains("{s}")));
+        assert!(c[2].importable(), "{{s}} is supported now that {{s}} expands");
         assert!(!c[3].importable(), "512 px tiles");
         assert!(!c[4].importable(), "elevation tiles");
         assert!(c[5].duplicate, "same URL as the first, other case and a trailing slash");
@@ -306,7 +306,7 @@ mod tests {
         assert!(c[1].duplicate && !c[0].duplicate);
         let chosen: Vec<&Connection> = c.iter().collect();
         let (once, added) = merge(&[], &chosen, 7);
-        assert_eq!(added, 2, "the first and second; the rest is blocked or a duplicate in the file");
+        assert_eq!(added, 3, "first, second and the {{s}} subdomain one; retina/terrain are blocked and the last repeats");
         let (twice, again) = merge(&once, &chosen, 8);
         assert_eq!((again, twice.len()), (0, once.len()));
         assert!(once.iter().all(|s| s.id.starts_with("qgis-7-")));
