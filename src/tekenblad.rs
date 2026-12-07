@@ -1060,7 +1060,7 @@ fn distinct(object: &[char], from: usize, to: usize, room: usize) -> Option<Stri
         words.to_vec()
     } else {
         // The longest shortening that fits, with an ellipsis after it.
-        (3..words.len()).rev().map(|k| abbreviate(words, k)).find(|m| m.len() + 1 <= space)?
+        (3..words.len()).rev().map(|k| abbreviate(words, k)).find(|m| m.len() < space)?
     };
     let left = space - middle.len();
     let end: String = if tail.len() <= left { tail.iter().collect() } else { "…".into() };

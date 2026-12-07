@@ -241,7 +241,7 @@ fn read_geopackage(path: &Path, crs: &str) -> Result<Option<Export>, String> {
     let tables = files::gpkg_tables(&db)?;
     let columns = |table: &str| -> Result<Vec<String>, String> {
         let st = db.prepare(&format!("SELECT * FROM {} LIMIT 0", files::sql_name(table))).map_err(err)?;
-        Ok(st.column_names().into_iter().map(str::to_string).collect())
+        Ok(st.column_names().map(str::to_string).collect())
     };
     if marker.is_none() {
         // Before the marker: every table has the export's own fields.
@@ -269,7 +269,7 @@ fn read_geopackage(path: &Path, crs: &str) -> Result<Option<Export>, String> {
         let shift = Shift::new(&from, crs)?;
         let renamed = marker.as_ref().and_then(|m| m["kolommen"][table.as_str()].as_object().cloned()).unwrap_or_default();
         let mut st = db.prepare(&format!("SELECT * FROM {}", files::sql_name(table))).map_err(err)?;
-        let names: Vec<String> = st.column_names().into_iter().map(str::to_string).collect();
+        let names: Vec<String> = st.column_names().map(str::to_string).collect();
         let mut rows = st.query([]).map_err(err)?;
         let mut row_index = 0;
         while let Some(row) = rows.next().map_err(err)? {
