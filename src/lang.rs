@@ -138,11 +138,38 @@ macro_rules! tr_format {
     };
 }
 
+/// Like [`tr_format`], but with a template written for Chinese too.
+///
+/// Only use this where the word order really differs — a sentence that puts
+/// the number before the noun, or a location before the verb. Static labels
+/// keep going through `tr`, and messages whose Chinese is a literal copy of
+/// the English keep going through `tr_format`.
+macro_rules! tr_fmt {
+    ($nl:literal, $en:literal, $zh:literal $(, $args:expr)* $(,)?) => {
+        match $crate::lang::current() {
+            $crate::lang::Lang::Nl => format!($nl $(, $args)*),
+            $crate::lang::Lang::Zh => format!($zh $(, $args)*),
+            $crate::lang::Lang::En => format!($en $(, $args)*),
+        }
+    };
+}
+
+pub(crate) use tr_fmt;
 pub(crate) use tr_format;
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_chinese_template_is_picked_when_the_ui_is_chinese() {
+        let expected = match current() {
+            Lang::Zh => "中文 3",
+            Lang::Nl => "nl 3",
+            Lang::En => "en 3",
+        };
+        assert_eq!(tr_fmt!("nl {}", "en {}", "中文 {}", 3), expected);
+    }
 
     #[test]
     fn codes() {

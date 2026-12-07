@@ -44,7 +44,7 @@ use crate::geoexport::{self, GeoFeature, Geom, LayerStyle, Layers, LinetypeDef, 
 use crate::gis::crs::Transformer;
 use crate::gis::files;
 use crate::gis::site::Site;
-use crate::lang::tr;
+use crate::lang::{tr, tr_fmt};
 
 /// An Open Infra export, read back.
 #[derive(Clone, Debug, Default)]
@@ -296,12 +296,18 @@ fn read_geopackage(path: &Path, crs: &str) -> Result<Option<Export>, String> {
                 let key = renamed.get(n).and_then(Value::as_str).unwrap_or(n.as_str()).to_string();
                 props.insert(key, text);
             }
-            let where_ = || format!("GeoPackage: {} {table}, {} {row_index}", tr("laag", "layer"), tr("rij", "row"));
+            let where_ = || {
+                tr_fmt!(
+                    "GeoPackage: laag {table}, rij {row_index}",
+                    "GeoPackage: layer {table}, row {row_index}",
+                    "GeoPackage：表 {table}，第 {row_index} 行"
+                )
+            };
             match shapes {
                 Some(Ok(s)) => {
                     let geoms = geoms_of(s);
                     if geoms.is_empty() {
-                        out.warnings.push(format!("{} {}: {}", where_(), tr("overgeslagen", "skipped"), tr("lege geometrie", "empty geometry")));
+                        out.warnings.push(tr_fmt!("{} {}: {}", "{} {}: {}", "{0}：{1}（{2}）", where_(), tr("overgeslagen", "skipped"), tr("lege geometrie", "empty geometry")));
                     }
                     // Checked in the file's CRS, where the export wrote it.
                     let check = match &geoms[..] {
@@ -315,8 +321,8 @@ fn read_geopackage(path: &Path, crs: &str) -> Result<Option<Export>, String> {
                         out.features.push(GeoFeature { geom: shift.geom(f.geom).map_err(|e| format!("{}: {e}", where_()))?, props: f.props });
                     }
                 }
-                Some(Err(e)) => out.warnings.push(format!("{} {}: {e}", where_(), tr("overgeslagen", "skipped"))),
-                None => out.warnings.push(format!("{} {}: {}", where_(), tr("overgeslagen", "skipped"), tr("geen geometrie", "no geometry"))),
+                Some(Err(e)) => out.warnings.push(tr_fmt!("{} {}: {e}", "{} {}: {e}", "{0}：{1}（{e}）", where_(), tr("overgeslagen", "skipped"))),
+                None => out.warnings.push(tr_fmt!("{} {}: {}", "{} {}: {}", "{0}：{1}（{2}）", where_(), tr("overgeslagen", "skipped"), tr("geen geometrie", "no geometry"))),
             }
         }
     }
@@ -416,8 +422,19 @@ fn read_geojson(bytes: &[u8], crs: &str) -> Result<Option<Export>, String> {
         all_precise &= exact.is_some();
         match exact.map(Ok).unwrap_or_else(|| geojson_geom(&f["geometry"], z, &shift)) {
             Ok(geoms) if !geoms.is_empty() => out.features.extend(geoms.into_iter().map(|geom| GeoFeature { geom, props: props.clone() })),
-            Ok(_) => out.warnings.push(format!("GeoJSON: {} {}: {}", tr("object", "feature"), i + 1, tr("geen tekenbare geometrie", "no drawable geometry"))),
-            Err(e) => out.warnings.push(format!("GeoJSON: {} {}: {e}", tr("object", "feature"), i + 1)),
+            Ok(_) => out.warnings.push(tr_fmt!(
+                    "GeoJSON: object {}: {}",
+                    "GeoJSON: feature {}: {}",
+                    "GeoJSON：第 {} 个要素：{}",
+                    i + 1,
+                    tr("geen tekenbare geometrie", "no drawable geometry")
+                )),
+            Err(e) => out.warnings.push(tr_fmt!(
+                    "GeoJSON: object {}: {e}",
+                    "GeoJSON: feature {}: {e}",
+                    "GeoJSON：第 {} 个要素：{e}",
+                    i + 1
+                )),
         }
     }
     if !all_precise {
