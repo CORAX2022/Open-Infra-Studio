@@ -2,46 +2,77 @@
 # 键取自 tr("Nederlands", "English") 的英文半边，逐字精确匹配。
 # 未收录的串在中文模式下回落到英文，不会回落成荷兰语。
 # 按 key 排序；新增一行即可，不需要改调用点。
-
  (in cut)	（挖方）
  (in fill)	（填方）
  and 	与
+1 d	1 天
+1 yr	1 年
+10 yr	10 年
+100 yr	100 年
+; no design flow (Q=, OPPERVLAK= or INWONERS=)	；没有设计流量（Q=、OPPERVLAK= 或 INWONERS=）
+AHN (window)	AHN（窗口）
 AHN covers the Netherlands only.	AHN 仅覆盖荷兰。
 AHN elevation	AHN 高程
 AHN elevations, profiles and point cloud	AHN 高程、纵断面与点云
 AHN has no elevations here	此处没有 AHN 高程
 AHN point cloud	AHN 点云
+AHN tiles of 1 km²; choose a smaller area	AHN 瓦片为 1 km²；请选择更小的范围
+Absolute — use CRS coordinates (e.g. RD) directly in the drawing	绝对 — 在图形中直接使用 CRS 坐标（如 RD）
 Add	添加
 Add server	添加服务
 Add to my servers	加入我的服务
+Aerial imagery, maps and elevation imagery as drawing underlays.	航空影像、地图和高程影像作为图形底图。
 Aerial photo at	航摄影像于
+After restarting Open CAD Studio the language becomes Chinese.	重启 Open CAD Studio 后语言将变为中文。
+After restarting Open CAD Studio the language becomes Dutch.	重启 Open CAD Studio 后语言将变为荷兰语。
+After restarting Open CAD Studio the language becomes English.	重启 Open CAD Studio 后语言将变为英语。
 After saving	保存后
 Alignment	导线
+All WMS parts are missing after retrying	重试后所有 WMS 分块仍然缺失
 All categories	全部分类
+All features use NLCS layers: OG-HOOGTEPUNT, OG-TRIANGULATIE, OG-HOOGTELIJN, AM-AS, AM-KILOMETRERING, AM-TANGENTPUNT, AL-PROFIELBALK, GW-MAAIVELD.	所有要素使用 NLCS 图层：OG-HOOGTEPUNT、OG-TRIANGULATIE、OG-HOOGTELIJN、AM-AS、AM-KILOMETRERING、AM-TANGENTPUNT、AL-PROFIELBALK、GW-MAAIVELD。
 All layers	全部图层
 All regions	全部区域
 All themes	全部专题
+Also include the surface (DSM: buildings, trees)	同时包含地表（DSM：建筑、树木）
 Application	应用
 Area	面积
 Area (m²)	面积（m²）
+Area covers closed polylines (including arcs), circles, ellipses and hatches (including islands). Length covers lines, arcs, polylines and splines. Duplicate geometry on the same layer counts once if shapes match to the millimetre, including in reverse. Use Quantities table on the ribbon or GIS_QUANTITIES_TABLE to add a table to the drawing.	面积包括闭合多段线（含圆弧）、圆、椭圆和填充（含孤岛）。长度包括线、圆弧、多段线和样条曲线。同一图层上的重复几何若形状精确到毫米一致（包括反向），只计一次。使用功能区上的“数量表”或 GIS_QUANTITIES_TABLE 将表格添加到图形。
 Area width × height (m)	范围宽 × 高（m）
+Arrow keys and Enter to select · Esc to close	方向键和 Enter 选择 · Esc 关闭
+As built: treat N layers as revisions (no planned topography)	竣工：把 N 图层按修订处理（无规划地形）
+As of 31 October 2026, SPCS2022/modernized NSRS tools remain on the NGS beta site. Check current official status and project requirements.	截至 2026 年 10 月 31 日，SPCS2022/现代化 NSRS 工具仍在 NGS 测试站点上。请核查当前官方状态和项目要求。
 At this location	此处
+Attach AHN point cloud (.rcs beside the drawing)	附着 AHN 点云（图形旁的 .rcs）
 Axis	轴线
+BASIS lies above the lowest layer	BASIS 位于最底层之上
+BGT (PDOK, current)	BGT（PDOK，当前）
 BGT change	BGT 变更
 BGT mutation	BGT 变更记录
 BGT update: removed objects	BGT 更新：已移除对象
 BGT updated	BGT 已更新
+BGT · BRK · KLIC (window)	BGT · BRK · KLIC（窗口）
 BGT · Cadastre · KLIC	BGT · 地籍 · KLIC
+BGT, BRK and KLIC cover the Netherlands only.	BGT、BRK 和 KLIC 仅覆盖荷兰。
 BGT, cadastre and KLIC in NLCS format	NLCS 格式的 BGT、地籍与 KLIC
 BGT/BRK discipline	BGT/BRK 专业
+BOB= and MAAIVELD= belong to one manhole: give PUTNR=<number>	BOB= 与 MAAIVELD= 属于同一个检查井：请给出 PUTNR=<编号>
 BRO along the section	沿断面的 BRO
+BRO: incomplete or non-finite location coordinates	BRO：位置坐标不完整或非有限值
 BRO: invalid location coordinates	BRO：位置坐标无效
+BRON: PUNTENWOLK (or TIN)	来源：PUNTENWOLK（或 TIN）
 Belgium (Flanders)	比利时（法兰德斯）
 Bill of quantities	工程量清单
 Block	图块
+Border, title block, legend, north arrow, scale bar and RD grid crosses	图框、标题栏、图例、指北针、比例尺和 RD 网格十字
+Bounds	范围
 Bounds and placement	范围与定位
 Browse…	浏览…
 Building	建筑
+By object (combine G, S and A, exclude text)	按对象（组合 G、S 和 A，排除文字）
+CIVIL	土木
+CIV_SOIL_UNITS lists them	CIV_SOIL_UNITS 已列出
 CPTs	静力触探
 CPTs and boreholes (BRO)	静力触探与钻孔（BRO）
 CRS	坐标系
@@ -57,15 +88,24 @@ Catalogue of all vehicles	全部车型目录
 Catalogue of this category	本类别目录
 Catchments	汇水区
 Category	类别
+Changing region does not move geometry or change the CRS, drawing units or vertical datum.	更改区域不会移动几何，也不会更改 CRS、图形单位或高程基准。
 Check	检查
 Checking drawing…	正在检查图形…
+Checks the drawing against NLCS 5.02: layer names, colour, lineweight and linetype by status, ByLayer properties and text heights.	按 NLCS 5.02 检查图形：图层名称、按状态的颜色/线宽/线型、ByLayer 特性和字高。
+Choose Profile on the Open CAD Studio ribbon or run GIS_PROFILE. Select a polyline or pick points, press Enter, then pick the lower-left corner of the profile.	在 Open CAD Studio 功能区选择“纵断面”或运行 GIS_PROFILE。选择多段线或拾取点，按 Enter，然后拾取纵断面的左下角。
 Choose a plan	选择规划图
+Choose a projected coordinate system (in metres) for the project.	为项目选择投影坐标系（以米为单位）。
 Choose a service in the results.	在结果中选择一个服务。
+Choose a smaller area or a finer resolution.	请选择更小的范围或更高的分辨率。
+Choose the aerial imagery, cadastre, BAG, NWB and ProRail data to import together.	选择要一起导入的航空影像、地籍、BAG、NWB 和 ProRail 数据。
+Civil design tools and the infrastructure library currently use NLCS layers. This project needs a separate mapping to its delivery standard.	土木设计工具和基础设施库目前使用 NLCS 图层。本项目需要单独映射到其交付标准。
+Civil design tools on the Civil tab: survey points, terrain (TIN), alignments, profiles and earthworks. These settings also apply to the ribbon tools.	“土木”选项卡上的土木设计工具：测量点、地形（TIN）、线形、纵断面和土方。这些设置同样适用于功能区工具。
 Civil — settings	土木 — 设置
 Clear	清空
 Clear preview	清除预览
 Click Calculate.	点击「计算」。
 Click Check.	点击「检查」。
+Click the map, enter coordinates or use Point info on the ribbon to pick a point in the drawing.	单击地图、输入坐标，或使用功能区上的“点信息”在图形中拾取点。
 Clip to the import area	裁剪到导入范围
 Close	关闭
 Colour (ACI)	颜色（ACI）
@@ -85,26 +125,37 @@ Coordinates	坐标
 Coordinates in the drawing	图形中的坐标
 Copy with GEODATA written	复制并写入 GEODATA
 Count	数量
+Count, length and area by NLCS layer or object, calculated from the drawing geometry.	按 NLCS 图层或对象统计数量、长度和面积，依据图形几何计算。
 Coverage	覆盖范围
 Create TIN	创建 TIN
 Create alignment	创建导线
 Creating BGT change…	正在创建 BGT 变更…
 Crest	凸形竖曲线顶点
 Cross sections every	横断面间隔
+Custom schematic geometry; no official symbol shape or engineering design.	自定义示意图几何；不是官方符号形状或工程设计。
 Custom servers	自定义服务
 Cut	挖方
 Cut and fill (design against existing)	挖填方（设计对现状）
+DEKKING in m, 0 to 10	覆土深度（米），0 至 10
+DIAMETER in mm, 100 to 4000	直径（毫米），100 至 4000
+DWG with GEODATA	带地理数据的 DWG
 Data authority	数据主管部门
+Data © OpenStreetMap contributors (ODbL). Buildings, roads, rail, water, structures and house numbers via OpenFreeMap (OpenFreeMap © OpenMapTiles Data from OpenStreetMap, up to about a week old, accurate to a few decimetres); land use, cables, pipelines and boundaries via the Overpass API, whose public servers can be busy.	数据 © OpenStreetMap 贡献者（ODbL）。建筑、道路、铁路、水系、构筑物和门牌号来自 OpenFreeMap（OpenFreeMap © OpenMapTiles，数据来自 OpenStreetMap，最长约一周，精确到几分米）；土地利用、电缆、管道和边界来自 Overpass API，其公共服务器可能繁忙。
 Default region	默认区域
+Default region saved; restart for the ribbon. Set the drawing's region under Localisation.	默认区域已保存；重启后功能区生效。在“本地化”下设置图形的区域。
+Description	描述
+Design	设计
 Design (m)	设计高程（m）
 Design profile	设计纵断面
 Design profile: curve	设计纵断面：竖曲线
+Detail:	详情：
 Dike body	堤身
 Dimensions	尺寸
 Discard changes and close the window	放弃更改并关闭窗口
 Distance (m)	距离（m）
 Download selected plan	下载所选规划
 Downloading plan features…	正在下载规划要素…
+Drag a rectangle on the map to set the import area (or hold Shift)	在地图上拖出矩形以设置导入范围（或按住 Shift）
 Draw area	绘制范围
 Drawing	图形
 Drawing BGT features…	正在绘制 BGT 要素…
@@ -114,6 +165,7 @@ Drawing number	图号
 Drawing scale (for text heights)	出图比例（用于文字高度）
 Drawing sheet	图纸
 Drawing sheet…	图纸…
+Drawing standard	图形标准
 Drawing standard NLCS 5.02	制图标准 NLCS 5.02
 Drawing status	图形状态
 Drawing the corridor…	正在绘制走廊…
@@ -126,8 +178,10 @@ Drawing the terrain…	正在绘制地形…
 Drawing units per metre	每米图形单位
 Drawn by	绘制
 Dutch base data	荷兰基础数据
+Dutch elevation data: spot heights, contours and longitudinal profiles from AHN4, and point clouds from AHN5.	荷兰高程数据：AHN4 的高程点、等高线和纵断面，以及 AHN5 的点云。
 Dutch maps	荷兰地图
 Dutch vector data	荷兰矢量数据
+EDITIE: AHN5 or AHN4	版本：AHN5 或 AHN4
 EPSG code	EPSG 代码
 Earthwork TIN to TIN	TIN 之间土方
 Earthworks	土方工程
@@ -135,13 +189,20 @@ Earthworks: grid	土方：网格
 Elevation	高程
 Elevation analysis	高程分析
 Elevation labels	高程注记
+Elevations in metres NAP. Lines and points use their true elevation (Z). Layers: OG-HOOGTEPUNT, OG-HOOGTELIJN_MINOR/MAJOR, GW-MAAIVELD, AL-PROFIELBALK.	高程以米 NAP 计。线和点使用其真实高程（Z）。图层：OG-HOOGTEPUNT、OG-HOOGTELIJN_MINOR/MAJOR、GW-MAAIVELD、AL-PROFIELBALK。
 English	英语
+Enter an address, place or coordinates first	请先输入地址、地点或坐标
+Enter or Search to include worldwide results (OpenStreetMap) · arrow keys to select · Esc to close	按 Enter 或“搜索”包含全球结果（OpenStreetMap）· 方向键选择 · Esc 关闭
 Error	错误
 Estimated	估算值
 Export	导出
+Export in QGIS via Data Source Manager ▸ Save connections.	在 QGIS 中通过「数据源管理器 ▸ 保存连接」导出。
 Export points	导出点
+Export the design on NLCS layers as a BGT change (IMGeo-GML 2.1.1) with a report beside the drawing. N = planned, R = as built, V = retired.	将 NLCS 图层上的设计导出为 BGT 变更（IMGeo-GML 2.1.1），并在图形旁附报告。N = 规划，R = 竣工，V = 注销。
+Exported, but in a profile frame without a profile mark:	已导出，但处于无纵断面标记的纵断面图框中：
 Exporting to	正在导出到
 Extent	范围
+FILES AND LIBRARY	文件与库
 Fade	渐隐
 Feature attributes (XDATA)	要素属性（XDATA）
 Feature line	特征线
@@ -171,16 +232,22 @@ Find plans at the project location	在项目位置查找规划图
 Finding plans…	正在查找规划图…
 Findings	检查结论
 Flow directions (Priority-Flood, D8)…	流向（Priority-Flood，D8）…
+For a TIN, select points, 3D lines or contours. With no selection, use AHN in the import area. For earthworks, select the design 3D faces. With no selection, compare to the reference level.	创建 TIN 时，选择点、三维线或等高线。未选择时，使用导入范围内的 AHN。做土方时，选择设计三维面。未选择时，与参考高程比较。
+For this session only; can also be set through OPENINFRA_RP_API_KEY.	仅本次会话有效；也可通过 OPENINFRA_RP_API_KEY 设置。
 Format	格式
 Full path to .gml	.gml 完整路径
+GEBIED: two corners x,y;x,y or a polygon x,y;x,y;x,y;…	GEBIED：两个角点 x,y;x,y 或多边形 x,y;x,y;x,y;…
+GENERAL	通用
 GEODATA not set for	尚未设置 GEODATA：
 GIS file	GIS 文件
 GIS_POINT_CLOUD cancelled.	已取消 GIS_POINT_CLOUD。
+GIS_POINT_CLOUD: choose in the GIS window how the point cloud comes in.	GIS_POINT_CLOUD：在 GIS 窗口中选择点云的导入方式。
 GML: Point expects one coordinate	GML：Point 只接受一个坐标
 GML: incomplete coordinate in pos	GML：pos 中的坐标不完整
 GML: incomplete coordinate in posList	GML：posList 中的坐标不完整
 GML: incomplete coordinates tuple	GML：坐标元组不完整
 GWSW sewers	地下管网（GWSW）
+GeoJSON, Shapefile, GeoPackage, KML/KMZ, GPX or CSV with coordinate columns. Attributes become object data (XDATA) on the entities.	GeoJSON、Shapefile、GeoPackage、KML/KMZ、GPX 或含坐标列的 CSV。属性将写为实体上的对象数据（XDATA）。
 GeoPackage layer	GeoPackage 图层
 Geographic location	地理位置
 Geolocation	地理位置
@@ -198,17 +265,23 @@ Ground level (m)	地面标高（m）
 Heights along the axis	沿轴线的高程
 Heights along the profile:	沿纵断面的高程：
 Heights from the surface…	由曲面取高程…
+Historical or legal validity end: 	历史或法律有效期结束：
 IL	初始线
+IMRO and TAM plans: plan boundaries, zoning and designations as editable geometry.	IMRO 和 TAM 规划：规划边界、区划和用途指定以可编辑几何形式提供。
 INPUT	输入
+INVOEGEN: no pipe to put a manhole in	INVOEGEN：没有可插入检查井的管道
+If this is profile graphics from an older drawing, make that profile again; then it stays out of the export.	如果这是旧图形中的纵断面图形，请重新生成该纵断面；这样它就不会进入导出。
 Import BGT	导入 BGT
 Import Dutch reference datasets (PDOK)	导入荷兰参考数据集（PDOK）
 Import OpenStreetMap	导入 OpenStreetMap
 Import PDOK data	导入 PDOK 数据
 Import QGIS connections	导入 QGIS 连接
 Import a GIS file	导入 GIS 文件
+Import aerial imagery (PDOK in the Netherlands, Sentinel-2 elsewhere)	导入航空影像（荷兰用 PDOK，其他地区用 Sentinel-2）
 Import all pixels	导入全部像元
 Import all points	导入全部点
 Import area (bounds)	导入范围
+Import area updated to match the KLIC delivery.	导入范围已更新为与 KLIC 交付一致。
 Import cadastre	导入地籍
 Import coarser (recommended)	导入较粗数据（推荐）
 Import location data	导入位置数据
@@ -219,34 +292,59 @@ Import reference data	导入参考数据
 Import settings	导入设置
 Importing	正在导入
 Importing GML…	正在导入 GML…
+Importing the point cloud. The result appears on the command line.	正在导入点云。结果将显示在命令行。
 Importing…	正在导入…
+Imports in this drawing (remove one with GIS_IMPORT_REMOVE <id>):	本图形中的导入（用 GIS_IMPORT_REMOVE <id> 删除其中一个）：
+In the Netherlands (PDOK) and worldwide (OpenStreetMap)	荷兰境内（PDOK）及全球（OpenStreetMap）
+Include drawing sheet and annotations (AL, ZZ)	包含图纸和注记（AL、ZZ）
 Infrastructure	基础设施
 Infrastructure library	基础设施资料库
 Input	输入
 Insert into drawing	插入图形
+Instance ID from GIS_INFRA_INSPECT	GIS_INFRA_INSPECT 中的实例 ID
+Instance ID; use the same item type	实例 ID；请使用相同的条目类型
 International	国际
+International foot = 0.3048 m. Historical US survey foot = 1200/3937 m. Source and drawing units must be identified separately.	国际英尺 = 0.3048 m。历史美国测量英尺 = 1200/3937 m。源单位和图形单位必须分别确定。
 Invalid WMS extent.	WMS 范围无效。
 Invalid WMS resolution.	WMS 分辨率无效。
 Invalid WMS source projection.	WMS 源投影无效。
 Invalid source projection of the tiles.	瓦片源投影无效。
 Invert (m)	管底标高（m）
 Junction	交汇点
+Junction: geometry…	交叉口：几何…
+Junction: surface…	节点：表面…
+KLASSEN: ASPRS classes such as 2;9, or AUTO (ground filter)	KLASSEN：ASPRS 类别，如 2;9，或 AUTO（地面滤波）
+KLASSEN: ASPRS classes such as 6;26, or ALLE	KLASSEN：ASPRS 类别，如 6;26，或 ALLE
 KLIC delivery	KLIC 交付
 KLIC delivery (WIBON, IMKL 2.0)	KLIC 交付（WIBON，IMKL 2.0）
 KLIC discipline	KLIC 专业
 KLIC folder	KLIC 文件夹
+KLIC folder followed	已跟踪 KLIC 文件夹
+KLIC folder no longer followed.	不再跟踪 KLIC 文件夹。
 KLIC notification	KLIC 通知
 KLIC request	KLIC 申请
+KLIC request prepared with	KLIC 申请已准备，使用
+KLIC request ready to submit, not sent	KLIC 申请已就绪待提交，尚未发送
 KLIC: depth unknown	KLIC：深度未知
+Kind;Material;NLCS layer;Quantity;Unit\n	类型;材质;NLCS 图层;数量;单位\n
+LAGEN: the tops must run from high to low	LAGEN：各层顶面必须由高到低排列
+LINE= needs at least two points	LINE= 至少需要两个点
 Label	标注
 Label (attribute)	标注（属性）
 Labels	标注
+Labels: reading the sources …	标注：正在读取数据源 …
+Labels: street names, house numbers, parcel numbers, utility lines	标注：街道名、门牌号、地块编号、管线
 Language	语言
+Language saved; it takes effect after restarting Open CAD Studio.	语言已保存；重启 Open CAD Studio 后生效。
 Latitude / longitude	纬度 / 经度
 Layer	图层
+Layer group not made:	未创建图层组：
+Layer in drawing	图形中的图层
+Layer name: STATUS-DISCIPLINE-MAIN GROUP-OBJECT-ELEMENT, e.g. B-XX-VH-GESLOTENVERHARDING_ASFALT-G. Linetypes use paper millimetres and scale with the drawing. Labels use their object layer's text style. Sheet text follows NLCS text classes.	图层名称：STATUS-DISCIPLINE-MAIN GROUP-OBJECT-ELEMENT，例如 B-XX-VH-GESLOTENVERHARDING_ASFALT-G。线型使用图纸毫米并随图形缩放。标注使用其对象图层的文字样式。图纸文字遵循 NLCS 文字类别。
 Layers	图层
 Length (m)	长度（m）
 Length, slope	长度、坡度
+Levering_….zip or GI_gebiedsinformatielevering_….xml — or drop the file on this window	Levering_….zip 或 GI_gebiedsinformatielevering_….xml — 或将文件拖到此窗口
 Library	资料库
 Licence	许可协议
 Line colour (layer)	线颜色（图层）
@@ -261,7 +359,10 @@ Location	位置
 Lock map layers	锁定地图图层
 Longest triangle edge	最长三角边
 Longitudinal profile	纵断面
+Longitudinal profile: step	纵断面：步长
+MAAIVELD: AUTO (TIN, else the height source), ONTWERP (design TIN first) or AHN	MAAIVELD：AUTO（TIN，否则用高程来源）、ONTWERP（需先有设计 TIN）或 AHN
 MATCH LINE	接图线
+MATERIAAL: beton (concrete), PVC, PP, PE or gres (vitrified clay)	MATERIAAL：beton（混凝土）、PVC、PP、PE 或 gres（陶土管）
 MSL	平均海平面
 Main dimension	主尺寸
 Making blocks	正在生成图块
@@ -269,15 +370,19 @@ Manage servers	管理服务
 Manhole	检查井
 Map	地图
 Map at	地图于
+Map data; check current rules and legal validity.	地图数据；请核对现行规定和法律效力。
 Map in colour bands…	分带着色地图…
 Maps & data	地图与数据
 Mass (m³)	方量（m³）
 Material	材料
 Max. features	最多要素数
 Maximum number of features	要素数上限
+Measuring sections on the design surface…	正在设计面上量取断面…
 Mesh	网格
+Municipality code (G + CBS code). Leave empty to use the authority from the BGT features in the drawing.	市镇代码（G + CBS 代码）。留空则使用图形中 BGT 要素的管辖机构。
 My servers	我的服务
 NETHERLANDS	荷兰
+NETHERLANDS · PDOK	荷兰 · PDOK
 NLCS check	NLCS 校验
 NLCS compliant	符合 NLCS
 NLCS layers	NLCS 图层
@@ -287,31 +392,51 @@ NLCS++ delivery (XML)	NLCS++ 交付（XML）
 Name	名称
 Names and house numbers as text	以文字标注名称与门牌号
 Netherlands	荷兰
+New (N) is planned topography, revision (R) is as built, and V retires the BGT feature. Type and function come from BGT attributes, the underlying BGT feature or the NLCS layer. See the report for ambiguous cases.	新建（N）为规划地形，修订（R）为竣工，V 表示注销 BGT 要素。类型和功能来自 BGT 属性、底层 BGT 要素或 NLCS 图层。不明确的情况见报告。
+No findings.\n	未发现问题。\n
 No findings: the drawing follows NLCS.	未发现问题：图形符合 NLCS。
 No items found	未找到条目
 No labels to update (CIV_LABELS).	没有需更新的标注（CIV_LABELS）。
+No length profiles or cross sections in this drawing's dependency graph.	此图形的依赖关系图中没有纵断面或横断面。
 No project location yet: set it first.	尚无项目位置：请先设置。
 No replacement sewer entities to add.	没有可添加的替换管网实体。
 No vehicle found.	未找到车型。
+None of this service's coordinate systems can be transformed	此服务的所有坐标系都无法转换
+Not a QGIS export of WMS, WFS or XYZ connections:	不是 QGIS 导出的 WMS、WFS 或 XYZ 连接：
 Not all profile elements were added.	并非全部纵断面元素都已添加。
+Not exported, hatch with elliptic edges that cannot be checked:	未导出，含椭圆边且无法校验的填充：
 Not set	未设置
 Not valid XML	不是有效的 XML
 Note	注释
 Nothing added	未添加任何内容
+Nothing found. Try other words, fewer filters, or turn off 'At this location'.	未找到任何结果。请尝试其他关键词、减少筛选条件，或关闭“在此位置”。
 OCS did not attach the point cloud	OCS 未挂接点云
 OCS did not confirm the added entities	OCS 未确认已添加的实体
+OCS did not return the attached point cloud	OCS 未返回所附的点云
 OCS did not return the current layer	OCS 未返回当前图层
 OCS did not return the placed map images	OCS 未返回已放置的影像
+OI-BGT-REMOVED	OI-BGT-REMOVED
+OI-PARKING	OI-PARKING
+OI-PARKING-AISLE	OI-PARKING-AISLE
+OI-PARKING-TEXT	OI-PARKING-TEXT
+OI-SWEPT-PATH	OI-SWEPT-PATH
+OI-SWEPT-PATH-VEHICLE	OI-SWEPT-PATH-VEHICLE
+OI-SWEPT-PATH-WHEELS	OI-SWEPT-PATH-WHEELS
+OI-VEHICLES	OI-VEHICLES
+OI-VEHICLES-TEXT	OI-VEHICLES-TEXT
 OK and import	确定并导入
 Offset alignment	偏移导线
 Offsets (m, left < 0)	偏移（m，左为负）
 One layer per GeoPackage layer	每个 GeoPackage 图层生成一个图层
+One layer per value of	每个值一个图层：
 Open	打开
 Open Infra cannot open this file type:	Open Infra 无法打开该文件类型：
 Open Infra export recognised	已识别 Open Infra 导出
 Open Infra export restored	已还原 Open Infra 导出
+Open Infra · Civil	Open Infra · 土木
 Open Infra: vehicle catalogue	Open Infra：车型目录
 Open QGIS connections	打开 QGIS 连接
+Open Regels op de kaart	打开 Regels op de kaart
 Open a GIS file	打开 GIS 文件
 Open a KLIC delivery	打开 KLIC 交付
 Open a geodata file	打开地理数据文件
@@ -325,19 +450,36 @@ Origin X / Y (m)	原点 X / Y（m）
 Other service (URL)	其他服务（URL）
 Output	输出
 Own port	自有端口
+PATH= needs at least two points	PATH= 至少需要两个点
 PDOK aerial photo	PDOK 航摄影像
 PDOK catalogue	PDOK 目录
+PDOK returned an empty aerial photo part.	PDOK 返回了空的航摄影像分块。
+PLAN	平面图
+PROFILE	纵断面
+PROJECT CRS	项目坐标系
+PROJECT LOCATION	项目位置
+PUTNR= and LEIDING= apply to one sewer: give RIOOL=<name>	PUTNR= 和 LEIDING= 仅适用于一条污水管：请给出 RIOOL=<名称>
+Parcel boundaries and numbers (KG-GRENS_PERCEEL)	地块界线和编号（KG-GRENS_PERCEEL）
+Parcels, buildings, road sections, railways and other features as lines with labels.	地块、建筑、路段、铁路及其他要素以带标注的线表示。
 Parking bays	停车位
 Parking bays: next point [Enter = done]	停车位：下一点 [回车 = 完成]
+Parking bays: start of the aisle's centre line	停车位：通道中心线的起点
 Pavement	铺装
 Pavement edge	路缘石
 Pavement surface	铺装面层
 Pick in drawing	在图形中拾取
+Pick points in the drawing; Enter completes placement.	在图形中拾取点；按 Enter 完成放置。
+Pick the front and the driving direction in Open CAD Studio.	在 Open CAD Studio 中指定车头和行驶方向。
+Pick the front of the vehicle in the drawing.	在图形中拾取车辆前部。
+Pick the lower-left corner of the catalogue in the drawing.	在图形中拾取目录的左下角。
+Pick the project location on the map or search for an address. Draw or enter the import area bounds.	在地图上拾取项目位置或搜索地址。绘制或输入导入范围边界。
 Pipe	管道
 Place / connect	放置 / 连接
 Place GML in drawing	将 GML 放入图形
+Place an origin marker in the drawing (GeoOrigin)	在图形中放置原点标记（GeoOrigin）
 Place plan in drawing	将规划图放入图形
 Placement in project coordinates (m)	按项目坐标定位（m）
+Placement sent; the CAD command line reports the result.	放置请求已发送；结果见 CAD 命令行。
 Placing plan…	正在放置规划图…
 Plain GIS import	普通 GIS 导入
 Plan view	平面图
@@ -345,10 +487,13 @@ Plot scale 1:	出图比例 1:
 Point cloud	点云
 Point cloud (COPC)	点云（COPC）
 Point info	点信息
+Point number, elevation and code at each point	每个点的点号、高程和编码
 Points	点
 Ponds	水塘
 Predefined server	预置服务
+Predefined servers for the Netherlands, Flanders and worldwide, plus your own WMS, WFS and tile servers.	荷兰、佛兰德和全球的预定义服务器，以及你自己的 WMS、WFS 和瓦片服务器。
 Prepare KLIC request	准备 KLIC 申请
+Prepared and checked locally against the Kadaster's rules (GIA API); not submitted.	已在本地按 Kadaster 规则（GIA API）准备并检查；未提交。
 Preparing KLIC request	正在准备 KLIC 申请
 Preview shown on the map.	预览已显示在地图上。
 Profile	纵断面
@@ -356,10 +501,15 @@ Profile element not removed:	纵断面元素未移除：
 Profiles	纵断面
 Project location	项目位置
 Project location missing	缺少项目位置
+Project location taken from the drawing's GEODATA object:	项目位置取自图形的 GEODATA 对象：
 Project region	项目区域
 Project-specific	项目专用
 Provider	提供方
+QGIS connections added. Choose them in Services worldwide to test them.	已添加 QGIS 连接。在“全球服务”中选择以测试。
 Quantities	工程量
+Quick (world)	快速（全球）
+RD New and NAP; PDOK, BAG, BGT, BRK, KLIC, AHN, BRO and IMRO. NLCS tools are available.	RD New 和 NAP；PDOK、BAG、BGT、BRK、KLIC、AHN、BRO 和 IMRO。NLCS 工具可用。
+REFERENTIE: AUTO, ONTWERP or AHN	参考：AUTO、ONTWERP 或 AHN
 Read	读取
 Read KLIC deliveries automatically	自动读取 KLIC 交付
 Read again	重新读取
@@ -371,11 +521,14 @@ Reading the AHN index…	正在读取 AHN 索引…
 Reading the drawing…	正在读取图形…
 Reading the file…	正在读取文件…
 Ready.	就绪。
+Recognises semicolons, commas, tabs and spaces as separators, and decimal commas. Auto detects northing and easting from the numbers.	可识别分号、逗号、制表符和空格作为分隔符，以及小数逗号。自动从数值中识别北坐标和东坐标。
+Reference data for infrastructure design. Each feature is placed on its NLCS layer with colour, lineweight, linetype and attributes.	基础设施设计的参考数据。每个要素按其 NLCS 图层放置，并带上颜色、线宽、线型和属性。
 Reference data…	参考数据…
 Region	区域
 Relative — origin = 0,0	相对 — 原点 = 0,0
 Remove	移除
 Remove import	移除导入
+Remove import: pick an element of the import	移除导入：请选择一个导入元素
 Repair	修复
 Repairing…	正在修复…
 Replace labels	替换标注
@@ -392,91 +545,707 @@ Result	结果
 Results	结果
 Retrying map part	正在重试地图范围
 Roundabout	环形交叉
+Roundabout: geometry…	环岛：几何…
+Roundabout: surface…	环岛：曲面…
 SERVICE CRS	服务坐标系
+STELSEL: DWA, HWA, GWA or ITR	STELSEL：DWA、HWA、GWA 或 ITR
 Save CSV	保存 CSV
 Save report	保存报告
 Save the project location in the drawing	将项目位置保存到图形
 Scale	比例
 Search	搜索
+Searching in the Netherlands and worldwide…	正在荷兰及全球范围内搜索…
 Searching…	正在搜索…
 Select	选择
 Select at least one point cloud class.	请至少选择一个点云类别。
+Select duplicate entities in the drawing to review or delete them	选择图形中的重复实体，以便查看或删除
 Select duplicates	选择重复项
+Select the alignment in the drawing and choose Longitudinal profile or Cross sections on the ribbon. Click to place the result. For a design profile, draw a polyline in the longitudinal profile and select it.	在图形中选择线形，然后在功能区选择“纵断面”或“横断面”。单击以放置结果。要创建设计纵断面，请在纵断面图中绘制多段线并选中它。
 Select these entities in the drawing	在图形中选择这些实体
 Selected entities only	仅所选实体
+Semicolon delimiters and decimal commas for Excel and LibreOffice	对 Excel 和 LibreOffice 使用分号分隔符和小数逗号
 Servers	服务
+Serves the project CRS	提供项目坐标系
 Service	服务
 Services worldwide	全球服务
+Set a project location for this drawing first.	请先为本图形设置项目位置。
+Set geographic location	设置地理位置
+Set geographic location…	设置地理位置…
+Set import area to this delivery	将导入范围设为该交付范围
+Set layer colour, lineweight and linetype according to NLCS and entity properties to ByLayer. Keep layer names and text heights.	按 NLCS 设置图层颜色、线宽和线型，并将实体特性设为 ByLayer。保留图层名称和字高。
 Set the project location first.	请先设置项目位置。
 Settings	设置
+Settings and actions	设置与操作
+Settlement map	沉降图
+Sewer	污水管
+Sewer check	污水管检查
+Sewer check (old)	污水管检查（旧）
+Sewer;Kind;Severity;Object;X;Y;Finding\n	污水管;类型;严重程度;对象;X;Y;问题\n
+Sewers: arcs in the polyline become straight pipes between the manholes.	污水管：多段线中的圆弧将变为检查井之间的直管。
 Shoulder	土路肩
+Side view	侧视图
+Sight distance	视距
+Sight distances	视距
 Slope	坡度
+Slopes to the ground…	向地面放坡…
+Slope…	坡度…
+Smooth	平滑
+Soil of the section…	剖面土体…
 Soil profile	土质断面
+Soil units (NEN 9997-1 table 2.b)	土体单元（NEN 9997-1 表 2.b）
+Soil…	土体…
+Source	来源
+Source differences reviewed; use chosen values	源数据差异已检查；将采用所选值
+Source system	源坐标系
+Sources and geometry	数据源与几何
 Spatial plans	空间规划
 Spot heights	高程点
+Spot heights on a grid	按网格布置高程点
+Stability	稳定性
+Standard / source	标准 / 来源
 Station	桩号
+Stationing	桩号
+Stations	桩点
+Stations every	桩点间隔
+Status	状态
+Subject	主题
 Suggestions…	建议…
+Surface	曲面
 Swept path	转弯轨迹
+Swept path along the selected line.	沿所选线的扫掠轨迹。
+Swept path in reverse: start of the path (rear axle of the last unit)	反向扫掠轨迹：轨迹起点（最后一节车的后轴）
+Swept path: next point	扫掠轨迹：下一点
+Swept path: next point [Enter = done]	扫掠轨迹：下一点 [Enter = 完成]
+Swept path: start of the path (front axle)	扫掠轨迹：轨迹起点（前轴）
+TIN from AHN: point spacing	由 AHN 生成 TIN：点间距
+TOOLS	工具
+Take over GWSW	导入 GWSW
+Takes effect after restarting Open CAD Studio.	重启 Open CAD Studio 后生效。
+Target port	目标端口
+Terrain with photo	带影像的地形
+Test and add	测试并添加
+Test — contours on map	测试 — 地图上的等高线
 Test — fetch and display	测试：取回并显示
+Test — preview on map	测试 — 在地图上预览
+Testing server…	正在测试服务器…
+Text height	字高
+Text height (m)	字高（米）
+Text heights	字高
+The AHN index could not be read. Try again.	无法读取 AHN 索引。请重试。
+The WMS source image fits at no resolution.	该 WMS 源影像在任何分辨率下都无法匹配。
+The default region sets the ribbon after restart. Language and region are independent.	默认区域决定重启后的功能区。语言和区域相互独立。
+The file contains no connections.	文件中没有任何连接。
+The import did not start: the project location or the settings changed. Start the import again.	导入未启动：项目位置或设置已更改。请重新开始导入。
+The legend is empty: no NLCS layer has elements in the map area.	图例为空：地图范围内没有任何 NLCS 图层含元素。
+The path holds a quote: attach the file with POINTCLOUDATTACH	路径中含有引号：请用 POINTCLOUDATTACH 附着文件
+The project location is outside the Netherlands, where PDOK does not provide data.	项目位置在荷兰境外，PDOK 不提供该地区数据。
+The project location is stored. GEODATA could not be updated; other CAD programs may read an old location or none. For an unknown coordinate system, choose an EPSG code.	项目位置已存储。GEODATA 无法更新；其他 CAD 程序可能读到旧位置或读不到。坐标系未知时，请选择 EPSG 代码。
+The question about the import has lapsed: the project location or the settings changed. Start the import again.	导入提示已失效：项目位置或设置已更改。请重新开始导入。
+The tile cache has no tiles for this area.	瓦片缓存中没有该范围的瓦片。
+Themes	主题
+This drawing has no imports Open Infra can remove.	本图形中没有 Open Infra 可移除的导入。
+This overview does not include the complete current DSO environmental plan. Check status and validity at the source.	此概览不包含完整的现行 DSO 环境规划。请在来源处核查状态和有效性。
+This service is already among your servers.	该服务已在您的服务器列表中。
+This tile server only provides tiles from zoom level	该瓦片服务器仅提供自缩放级别
+Ticks every	刻度间隔
+Toe of slope	坡脚
+Top of slope	坡顶
+Total	合计
+Tracing contour lines…	正在追踪等高线…
+Track 1	轨道 1
+Turnout	道岔
+Type	类型
+Type · category	类型 · 类别
+UNITED STATES	美国
+US services	US 服务
+USGS aerial photo	USGS 航空影像
+USGS · Census · NRCS	USGS · Census · NRCS
+USGS/3DEP, Census TIGERweb, NRCS soils and local records. Select the correct State Plane or UTM zone and horizontal/vertical datum. Use a metric project CRS; the drawing can use feet. A US CAD-standard profile is not implemented yet.	USGS/3DEP、Census TIGERweb、NRCS 土壤和本地记录。选择正确的州平面或 UTM 带以及水平/垂直基准。项目 CRS 请用米制；图形可使用英尺。美国 CAD 标准配置尚未实现。
 United States	美国
+Units · axles	单位 · 轴数
 Update BGT	更新 BGT
+Update an existing object	更新现有对象
 Update labels	更新标注
+Update parameters and connected objects	更新参数及关联对象
+Update profiles	更新纵断面
+Updating the BGT	正在更新 BGT
+Updating:	正在更新：
+Use IMKL theme colours instead of NLCS colours	使用 IMKL 主题颜色而非 NLCS 颜色
+Use Test to see attributes first	先用“测试”查看属性
+Vehicle catalogue: lower-left corner	车辆库：左下角
+Vehicle library	车辆库
+Vehicle: driving direction (left or right) [Enter = right]	车辆：行驶方向（左或右）[Enter = 右]
+Vehicle: driving direction [Enter = east]	车辆：行驶方向 [Enter = 东]
+Vehicle: insertion point (front) of	车辆：插入点（前部）
 Vehicles	车辆
+Vertices x,y;x,y;… or pick points	顶点 x,y;x,y;… 或拾取点
+Very large image	图像过大
+Very large number of points	点数非常多
+WEB SERVICES	网络服务
+WFS (vector)	WFS（矢量）
+WMS / TMS (raster)	WMS / TMS（栅格）
+WMS part contains a truncated JPEG.	WMS 分块包含被截断的 JPEG。
+WMS part has unexpected dimensions.	WMS 分块的尺寸异常。
+WMS, WFS and XYZ connections. Connections with a password, own headers or a different axis order are shown but not added.	WMS、WFS 和 XYZ 连接。带密码、自定义请求头或轴序不同的连接会显示但不会添加。
+WORLDWIDE · OPENSTREETMAP	WORLDWIDE · OPENSTREETMAP
+Wait until the AHN index is read.	请等待 AHN 索引读取完毕。
+Warning, WMS parts are missing after retrying:	警告：重试后仍有 WMS 分块缺失：
+Water drop	跌水
 Web server / request	Web 服务 / 请求
+Working…	处理中…
+World	世界
+Worldwide and custom WMS/WFS/XYZ services, OpenStreetMap and open file formats. Select project CRS, units, vertical reference and delivery standard explicitly.	全球和自定义的 WMS/WFS/XYZ 服务、OpenStreetMap 以及开放文件格式。请明确选择项目 CRS、单位、高程基准和交付标准。
+Worldwide buildings, roads, railways, water, structures, utilities and more, with each theme on its own layer.	全球的建筑、道路、铁路、水系、构筑物、公用设施等，每个主题各占一个图层。
+Writing LandXML…	正在写入 LandXML…
+Writing the point cloud	正在写入点云
+XML from QGIS (Save connections) — or drop the file on this window	来自 QGIS 的 XML（保存连接）— 或将文件拖到此窗口
+XML nested too deeply	XML 嵌套过深
+XYZ tiles	XYZ 瓦片
+Your API key	您的 API 密钥
+ZIJDE: BOVEN, MIDDEN or a point x,y,z	ZIJDE：BOVEN、MIDDEN 或点 x,y,z
+Zoom to area	缩放到区域
+Zoom to coverage	缩放到覆盖范围
+a plateau needs a closed outline: close the polyline (or give PUNTEN= with at least three points)	台地需要闭合轮廓：请闭合多段线（或给出至少三个点的 PUNTEN=）
+a profile needs two distinct points	纵断面需要两个不同的点
+a sewer needs at least two manholes	污水管至少需要两个检查井
+a vertex may lie outside the national border	有顶点可能位于国界之外
 absolute	绝对
+added to your servers.	已添加到你的服务器。
+address	地址
+address, place, parcel, street or 51.814, 4.660 / RD 104885 425320	地址、地点、地块、街道或 51.814, 4.660 / RD 104885 425320
 adverse slope	反坡
+against the stationing	逆桩号方向
 alignment(s)	导线
+along the stationing	沿桩号方向
+already existed in this drawing with another pattern, which stayed; the exported pattern came back as	原本已在此图形中以其他图案存在并保留；导出的图案恢复为
+already existed in this drawing; that definition stayed and could not be compared with the export (drawing too large to read)	已在此图形中存在；该定义被保留，且无法与导出结果比较（图形过大无法读取）
+already existed with another style	已存在，但样式不同
+already existed; its style stayed and could not be compared with the export (drawing too large to read)	已存在；其样式被保留，且无法与导出结果比较（图形过大无法读取）
+already there	已存在
+an assembly needs at least one part	装配至少需要一个部件
+an information polygon is not allowed with an orientatieverzoek	orientatieverzoek 不允许带信息面
 and	与
 and reprojected to	并重投影到
+another coordinate system	其他坐标系
+apartment	公寓
+arc too large to draw within the tolerance	圆弧过大，超出容差无法绘制
+arcs and circles pass through their transformed points, ellipses became polylines, sizes and angles follow the local scale and rotation.	圆弧和圆经过其变换后的点，椭圆变为多段线，尺寸和角度随局部比例和旋转变化。
+area and frontage must be larger than 0	面积和临街长度必须大于 0
+areas	面
+areas with a precaution requirement (hatched on ZZ-GRENS)	有防护要求的区域（在 ZZ-GRENS 上以填充表示）
 assembly	装配
+at least three vertices needed	至少需要三个顶点
+at most 	至多
+at the point	在该点
+attachment not found:	未找到附件：
+attachment not in the zip:	附件不在压缩包中：
+attachments: open them on the BGT · Kadaster · KLIC page	附件：请在 BGT · Kadaster · KLIC 页面打开
+automatic	自动
 axis	轴线
+axis removed	轴线已移除
+base point	基点
+between the design and the existing ground	设计面与现状地面之间
+boreholes	钻孔
+boundary crosses itself	边界自相交
+boundary not closed	边界未闭合
 built in	内置
+built-in code table	内置代码表
+cannot be read as XY	无法按 XY 读取
+cannot be read without the definition of the source system	缺少源系统定义，无法读取
+cannot transform	无法转换
+cells is too many: choose a cell larger than	格网单元过多：请选择大于
+cells is too many; choose a coarser cell or a smaller area	格网单元过多；请选择更粗的格网或更小的范围
+cells of	单元格
+central reserve	中央分隔带
 changed	已修改
+changed: update	已更改：更新
+characters	字符
+choose that layer on its own	单独选择该图层
+choose the design criteria first: CIV_DESIGN_CRITERIA RICHTLIJN= CATEGORIE= V= (or give them here)	请先选择设计准则：CIV_DESIGN_CRITERIA RICHTLIJN= CATEGORIE= V=（或在此给出）
+circle centre	圆心
+circles	圆
+circles were no longer circles after the transformation and are drawn as a closed polyline through their points.	变换后圆不再是圆，将按其上的点绘制为闭合多段线。
+clean that up first	请先清理该处
+click for location · Shift+drag for area	单击定位 · Shift+拖动选范围
+client	客户
+closed	闭合
+coincides with	与…重合
+collections are not read	不读取集合
 colour	颜色
+colours	颜色
+columns	列
+combined	合并
+concrete	混凝土
+contact name	联系人姓名
+contour lines	等高线
+coordinate	坐标
+country	国家
+country, region or name	国家、地区或名称
+crest	坡顶
 crest curve	凸形竖曲线
+cross sections not made: BGT, KLIC and survey points along the axis cannot be read	未生成横断面：无法读取沿轴线的 BGT、KLIC 和测量点
+cut	挖方
+cut objects not recorded	挖方对象未记录
+cycle path	自行车道
+default	默认
+default, an estimate	默认，估算值
+degrees	度
+description longer than 2000 characters	描述超过 2000 个字符
+design (selection)	设计（选择集）
+design and existing ground	设计与现状地面
+design profile	设计纵断面
 design surface (N)	设计面（北）
+different axis order	轴线顺序不同
 ditch	边沟
+diverging	分流
+does not cover this area fully, one level coarser	未完全覆盖该范围，故采用粗一级的数据
+double-drawn elements	重复绘制的元素
 down	降低
+drag to draw the area	拖动绘制范围
+drawing as geodata	图形作为地理数据
+drawing coordinates	图形坐标
+duplicate gml:id	重复的 gml:id
+e.g. bus, WB-62, Sattelzug	例如 bus、WB-62、Sattelzug
+e.g. cadastral parcels, Flurstücke, aerial, elevation, zoning Toronto…	例如地籍地块、Flurstücke、航空影像、高程、多伦多区划…
+edge of the surface	曲面边缘
+edges do not join	边未接合
+elements	要素
+elements approximated, as the drawing has another coordinate system than the export	元素已近似处理，因为图形坐标系与导出时不同
+elements on	要素
+elevation tiles (not a map image)	高程瓦片（不是地图图像）
+ellipse with edges other than lines	椭圆的边不是直线
 empty area	空区域
+empty geometry	空几何
 entities	实体
 entities on	实体位于
+error	错误
+error(s), not yet submittable	个错误，尚不可提交
+errors	错误
+estimate	估算
+every minute, VOLGEN=nee stops	每分钟，VOLGEN=nee 停止
+exaggeration	高程夸张
+excavation polygon	开挖多边形
+existing ground	现状地面
+expected	预期
+expected code:key=value, got	应为 code:key=value，实际为
+expected top:soil unit, got	应为 top:土体单元，实际为
+extent unknown	范围未知
+external reference is unsupported	不支持外部参照
 feature	要素
 feature lines	特征线
 features	要素
 features read	已读取要素
+fetching	获取中
+file	文件
+fill	填方
+filter, e.g. VH or asfalt	过滤，例如 VH 或 asfalt
+fixed levels	固定标高
+flat ground	平地
+footway	人行道
+foul water	污水
+from the TIN or height source	来自 TIN 或高程数据源
+from the file	来自文件
+geometry does not fit the kind	几何与类型不符
+geometry is not a blob	几何不是 blob
+geometry type	几何类型
+georeferenced in	在…中地理配准
+give LAGEN=top:unit;… or make a soil profile first (CIV_SOIL_PROFILE)	给出 LAGEN=top:unit;… 或先创建土层剖面（CIV_SOIL_PROFILE）
+give MIDDEN=x,y or two axes that cross	给出 MIDDEN=x,y 或两条相交的轴线
+give PUNT=<number, from 1> or BIJ=x,y	给出 PUNT=<编号，从 1 起> 或 BIJ=x,y
+give an area (OPP=) or a frontage (FRONT=)	给出面积（OPP=）或临街长度（FRONT=）
+give at least two points: PUNTEN=x,y;x,y;…	至少给出两个点：PUNTEN=x,y;x,y;…
+give cc and e0 together	cc 与 e0 需同时提供
+give the axes of the arms: ASSEN=<handle>;<handle>…	给出各分支的轴线：ASSEN=<句柄>;<句柄>…
+give the level of the plateau: PEIL=<m>	给出平台高程：PEIL=<米>
 given	给定
+given layers	指定图层
+grade max	最大坡度
+grade min	最小坡度
 grid	网格
+ground	地面
+ground filter	地面滤波
+ground filter (SMRF)	地面滤波（SMRF）
+ground filter: everything looks like an object; choose a larger HELLING or a smaller VENSTER	地面滤波：所有点都像对象；请增大 HELLING 或减小 VENSTER
+ground filter: no points	地面滤波：无点
+group (leave empty for custom servers)	分组（自定义服务器可留空）
+gutter	边沟
+has no heights in the import area	导入区域内没有高程数据
+hectometre	百米
+height 	高度
+height range	高程范围
+heights of the feature line	特征线的高程
+heights of the line	线的高程
+high-resolution tiles (512 px)	高分辨率瓦片（512 px）
+horizontal	水平
+https://…/wms or …/wfs (tests GetCapabilities)	https://…/wms 或 …/wfs（测试 GetCapabilities）
+in cut	挖方段
+in fill	填方段
+in the drawing	在图形中
+index tile	索引瓦片
+infiltration	入渗
+information polygon	信息多边形
+inserted as block	作为块插入
+inside the bay	车位内
+internal error:	内部错误：
+internal import error	内部导入错误
+interval in m	间隔（米）
+invalid attachment path	无效的附件路径
+invalid coordinate number	无效的坐标数值
+invalid e-mail address	无效的电子邮件地址
+invalid location coordinates	无效的位置坐标
+invalid nil value in	无效空值，位于
 invalid number in	无效数字于
+invalid xsi:nil in	xsi:nil 无效于
+items	条目
+its definition comes once from epsg.io.	其定义仅从 epsg.io 获取一次。
+jackknife angle at full lock	满打方向时的折叠角
 kerb	路缘石
+kind of request missing (orientatie, graaf or calamiteit)	缺少申请类型（orientatie、graaf 或 calamiteit）
+lane	车道
+lanes (top surface only; the assembly has no layer build-up)	车道（仅顶面；该部件没有分层构造）
 layer	图层
 layers	图层
 left	左
+length	长度
+length profile	长度纵断面
+lies (partly) outside the Netherlands (RD)	位于荷兰（RD）范围之外（可能部分在外）
 line	线
+line 3	3 号线
+line 5	5 号线
+lines	线
 linetype	线型
+lineweight	线宽
+loading	加载中
+location	位置
+location inside	位于内部
+location outside	位于外部
+longer than	长于
+low point (pit)	低点（坑）
 major contour every	计曲线间隔
+map centre	地图中心
+map parts from	地图图幅来自
+maximum	最大值
 memory	内存
+metre	米
+millimetre	毫米
+minimum zoom above maximum zoom	最小缩放级别大于最大缩放级别
+missing	缺失
+missing geometry	缺少几何
+missing or invalid coordinate in column	列中坐标缺失或无效
+more than 10,000 parcels: choose a larger area or frontage	地块超过 10,000 个：请选择更大的范围或临街长度
+more than one boundary	存在多个边界
+more warnings	更多警告
+more: refine the search	更多：细化搜索
+municipality	市镇
+must be positive	必须为正
+name (leave empty to use the server title)	名称（留空则使用服务器标题）
+nearest CPT or borehole	最近的 CPT 或钻孔
 needs authentication	需要身份认证
+neither in the export nor in this drawing; drawn continuous	导出文件和本图形中都没有；按连续线型绘制
 no	否
+no AHN tiles found for this area (sea, outside the Netherlands, or the server did not return them just now)	未找到该区域的 AHN 瓦片（海域、荷兰境外，或服务器暂时未返回）
+no BGT in the drawing to update: import the BGT first	图形中没有可更新的 BGT：请先导入 BGT
+no CPTs or boreholes in the BRO within	BRO 中该范围内没有 CPT 或钻孔
+no GI_gebiedsinformatielevering xml in the zip	压缩包中没有 GI_gebiedsinformatielevering XML
+no GWSW manholes or pipes in the file (expected GWSW-OroX: Putorientatie / Leidingorientatie)	文件中没有 GWSW 检查井或管道（应为 GWSW-OroX：Putorientatie / Leidingorientatie）
+no GWSW pipes in the drawing (or the selection): fetch them with GIS_Q_GWSW or CIV_SEWER_IMPORT	图形（或选择集）中没有 GWSW 管道：请用 GIS_Q_GWSW 或 CIV_SEWER_IMPORT 获取
+no GWSW sewer data in the import area (not every municipality publishes its network)	导入范围内没有 GWSW 污水管数据（并非每个市镇都公布管网）
+no NLCS++ objects in the drawing (layers *-OI-KL-* or object data nlcspp_object)	图形中没有 NLCS++ 对象（图层 *-OI-KL-* 或对象数据 nlcspp_object）
+no TIN in the drawing and no height source at this place	图形中没有 TIN，此处也没有高程来源
+no TIN in the drawing: make one (CIV_TIN) or choose BRON=AHN	图形中没有 TIN：请创建一个（CIV_TIN）或选择 BRON=AHN
+no active drawing	无活动图形
+no address found near the excavation area	开挖区附近未找到地址
+no area for the AHN point cloud	AHN 点云没有范围
+no area in plan	平面内无面积
 no capabilities	无服务能力
+no connected pipes between those manholes (mind the flow direction)	这些检查井之间没有连通的管道（注意流向）
+no contour lines at an interval of	没有等高线，间距为
+no corridor list and no design surface (N): make a corridor first	既没有廊道列表也没有设计曲面（N）：请先创建廊道
+no design profile: make it first (CIV_DESIGN_PROFILE) and give AS= of its alignment	没有设计纵断面：请先创建（CIV_DESIGN_PROFILE）并给出其线形的 AS=
+no design surface (N-…-OG-TRIANGULATIE) in the drawing	图形中没有设计曲面（N-…-OG-TRIANGULATIE）
+no design surface (N-…-OG-TRIANGULATIE): make a design first or give GEBIED= HOOGTE=	没有设计曲面（N-…-OG-TRIANGULATIE）：请先做设计，或给出 GEBIED= HOOGTE=
+no design surface found	未找到设计曲面
+no drawable elements in the export	导出内容中没有可绘制的元素
+no drawable features in the file	文件中没有可绘制的要素
 no drawable geometry	无可绘制几何
 no drawing active	无活动图形
+no drawing active — click a button of the GIS tab in Open CAD Studio	没有活动图形 — 请点击 Open CAD Studio 中 GIS 选项卡的按钮
+no elevation tiles received	未收到高程瓦片
+no features inside the import area (turn clipping off or check the coordinate system)	导入范围内没有要素（请关闭裁剪或检查坐标系）
+no fill: the design lies nowhere above the existing ground	无填方：设计面没有任何位置高于现状地面
+no free file name for the point cloud	点云找不到可用的文件名
+no geometry	无几何
+no ground level	无地面高程
+no ground level at the chosen point	所选点处没有地面高程
+no heights along the axis	沿轴线没有高程
+no heights along the line: is it outside the terrain?	沿线没有高程：是否位于地形之外？
+no heights along the section	沿断面没有高程
+no heights along this line	沿该线没有高程
+no heights for the length profile	纵断面没有高程
 no layer	无图层
+no level given	未给定标高
+no longer an Open Infra export	不再是 Open Infra 导出文件
+no new deliveries	无新交付数据
+no outlets: give PUNTEN=x,y;… or LAAG=<layer> (e.g. LAAG=*KOLK*), or click them	没有出水口：请给出 PUNTEN=x,y;… 或 LAAG=<图层>（如 LAAG=*KOLK*），或直接点选
+no points in the file	文件中没有点
+no reprojection needed.	无需重投影。
+no settlement computed (no soil under the fill?)	未计算沉降（填方下没有土体？）
+no sewer in the drawing: design one with CIV_SEWER	图形中没有污水管：请用 CIV_SEWER 设计一条
+no sheets in this drawing: make them first with CIV_SHEETS	本图形中没有图纸：请先用 CIV_SHEETS 创建
+no soil model	无土体模型
+no soil under the section	剖面下方没有土体
+no source system known	未知源系统
+no stopping sight distance: choose design criteria (CIV_DESIGN_CRITERIA or RICHTLIJN= CATEGORIE= V=) or give NODIG=<m>	没有停车视距：请选择设计准则（CIV_DESIGN_CRITERIA 或 RICHTLIJN= CATEGORIE= V=），或给出 NODIG=<m>
+no surface level	无表面高程
+no survey points in the drawing (Points → Import points or Place point)	图形中没有测量点（点 → 导入点 或 放置点）
+no survey points with a code in the drawing or the selection	图形或选择集中没有带代码的测量点
+no triangles	无三角面
+no triangles left: the points lie too far apart for the gap size (GAT)	未留下三角形：点间距相对孔洞尺寸（GAT）过大
+no triangles: do the points lie on one line?	没有三角形：各点是否共线？
+no triangles: the points lie on one line	没有三角形：各点位于同一直线
+no usable layers	无可用图层
+no valid slip circle found (section too short or too flat?)	未找到有效滑弧（断面太短或太缓？）
+no vehicles in that category	该类别中没有车辆
+non-finite coordinate number	非有限的坐标数值
+non-finite number in	非有限数值，位于
+non-public	非公共
+none of the axes has a design profile: give NIVEAU=… (height of the inner edge)	所有轴线都没有设计纵断面：请给出 NIVEAU=…（内边缘高度）
+not a feature line: choose a 3D polyline (CIV_FEATURE_LINE makes one)	不是特征线：请选择三维多段线（CIV_FEATURE_LINE 可创建）
+not a folder	不是文件夹
+not a point cloud format (LAS, LAZ, E57, PLY, PTS, XYZ)	不是点云格式（LAS、LAZ、E57、PLY、PTS、XYZ）
+not an EPSG code:	不是 EPSG 代码：
+not an http(s) address	不是 http(s) 地址
+not available, one level coarser	不可用，降一级使用
+not counted, on	未计入，位于
+not drivable	不可行驶
+not georeferenced (no project location)	未地理配准（没有项目位置）
+not in IFC	不在 IFC 中
+not in the file: check this	不在文件中：请检查
+not known yet (waiting for GetCapabilities)	尚未知（正在等待 GetCapabilities）
+not restored	未恢复
+nothing selected in the drawing	图形中没有选中对象
+nothing to export (empty drawing, selection or filter)	没有可导出的内容（图形、选择集或过滤为空）
+nothing to export: no survey points, TINs, alignments or corridors (in the selection)	没有可导出的内容：没有测量点、TIN、线形或廊道（在选择集中）
 objects	对象
+objects without a layer rule: on a layer named after them.	没有图层规则的对象：放在以对象命名的图层上。
+obstacle in plan	平面障碍物
 on layer	在图层
+one to six kinds of work needed	需要 1 至 6 种作业类型
+organisation	单位
+orientation polygon	方向多边形
+out of date	已过期
+outside the bay	车位外
+outside the layer group	图层组之外
+own HTTP headers or referer	自定义 HTTP 头或 referer
+own heights	自定义高程
+own values	自定义值
+parallel	平行
+parallel parking: a bay is at least 1.80 m wide (NEN 2443 5.3.8.2)	平行停车：车位宽度至少 1.80 m（NEN 2443 5.3.8.2）
+parcel	地块
+parking lane	停车车道
+path to the file	文件路径
+pcs	个
+per row	每行
+perpendicular to the longest side	垂直于最长边
+perpendicular to the street	垂直于街道
+phone	电话
+phreatic line given	已给定浸润线
+pit	探坑
+place	位置
+plan	平面图
+plan features downloaded; ready to place.	规划要素已下载；可以放置了。
+plans found at the project location. Choose a plan.	个规划位于项目位置。请选择一个规划。
+point spacing	点间距
 points	点
+points count from 1	点从 1 开始计数
+points is too many: choose a spacing larger than	点数过多：请选择大于
+points; the maximum is	个点；上限为
+postcode	邮编
+predefined	预定义
+preset	预设
+products, all up to date.	产品，全部为最新。
+profile	纵断面
+project	项目
+project import extent	项目导入范围
+project location	项目位置
+province	省
+public	公共
+public, intensive use	公共、高强度使用
+radius	半径
+reference level	参考标高
+reference longer than 30 characters	参照编号超过 30 个字符
+reference missing	缺少参照
 relative	相对
+remainder as a parcel of its own	余量单独作为一宗地块
+remainder in the last parcel	余量计入最后一宗地块
+remainder spread	余量摊分
+remaining lines read separately	其余行单独读取
+removed	已删除
+repeated point	重复点
+requester	申请人
+requester (local)	申请人（本地）
+requester's relation number: 10 digits, with leading zeros	申请人的关系编号：10 位，保留前导零
+required	必需
+restored without its shapes and texts	已恢复，但不含其图形和文字
 right	右
 row	行
+row skipped	行已跳过
+sag	坡谷
 sag curve	凹形竖曲线
+see GIS_SERVICES	参见 GIS_SERVICES
+see GIS_VEHICLES	参见 GIS_VEHICLES
+select a closed polyline (the plot or plan area), or give KAVEL=<handle>	选择闭合多段线（地块或规划范围），或给出 KAVEL=<句柄>
+select a closed polyline around the object, or give GEBIED=x,y;x,y	选择对象周围的闭合多段线，或给出 GEBIED=x,y;x,y
+select a line or polyline	选择直线或多段线
+select a line or polyline first, or give LIJN=<handle>	请先选择直线或多段线，或给出 LIJN=<句柄>
+select a polyline with the manholes at its vertices, or give LIJN=<handle> or PUNTEN=x,y;x,y;…	选择各顶点为检查井的多段线，或给出 LIJN=<句柄> 或 PUNTEN=x,y;x,y;…
+select an alignment or give AS=<handle>	选择一条线形或给出 AS=<句柄>
+select one or more closed polylines (parcels), or give PERCEEL=<handle>;…	选择一个或多个闭合多段线（地块），或给出 PERCEEL=<句柄>;…
+select the objects first (or leave out SELECTIE)	请先选择对象（或省略 SELECTIE）
+selected polyline	选定的多段线
+separating verge	分隔绿化带
+services found	发现服务
+set the project location first (GIS → Location): GWSW data is in RD	请先设置项目位置（GIS → 位置）：GWSW 数据为 RD 坐标
+set the project location first (GIS → Location): the AHN point cloud depends on it	请先设置项目位置（GIS → 位置）：AHN 点云取决于此
+set the project location first (GIS → Location): the heights depend on it	请先设置项目位置（GIS → 位置）：高程取决于此
+set the project location first (GIS → Location, or GIS_SITE)	请先设置项目位置（GIS → 位置，或 GIS_SITE）
+set the project location first (GIS_SITE): the heights depend on it	请先设置项目位置（GIS_SITE）：高程取决于此
+settlement map	沉降图
+sewers	污水管
 shortage	缺额
+shoulder	路肩
 skipped	已跳过
+slices	土条
+sloot (ditch): bodembreedte ≥ 0, diepte and taluds > 0	sloot（沟渠）：bodembreedte ≥ 0，diepte 和 taluds > 0
+soil model	土体模型
+soil model kept as	土体模型保留为
+soil units	土体单元
+soil units (NEN 9997-1 table 2.b)	土体单元（NEN 9997-1 表 2.b）
 source image	源影像
+spot heights	高程点
+start and end date (yyyy-mm-dd) are required for a graafmelding	开挖通知（graafmelding）需要开始和结束日期（yyyy-mm-dd）
+station labels every	桩点标注间距
+stations without a ground height (buildings, water).	个桩点没有地面高程（建筑、水体）。
+steering angle above 45°: check the path	转向角超过 45°：请检查轨迹
+step limit	步长限制
+stopped	已停止
+stopping sight	停车视距
+storage	存储
+storm water	雨水
+street	街道
+superelevation max	最大超高
+surface	曲面
+surface(s)	曲面
 surplus	盈余
+survey points	测量点
+symbol block not made	未创建符号块
+symbols without a block definition in this drawing are drawn as circles (the block name is in the object data).	本图形中没有块定义的符号将绘制为圆（块名在对象数据中）。
+table	表格
+term expected	缺少术语
+terms	条件
 terrain	地形
+the AHN point cloud covers the Netherlands only; give BESTAND=<las/laz/e57/ply/pts/xyz>	AHN 点云仅覆盖荷兰；请给出 BESTAND=<las/laz/e57/ply/pts/xyz>
+the AHN point cloud is only available in the Netherlands	AHN 点云仅在荷兰境内可用
+the COPC point cloud is unreadable	无法读取 COPC 点云
+the PDOK aerial photo covers the Netherlands only	PDOK 航摄影像仅覆盖荷兰
+the USGS photo covers the United States only	USGS 影像仅覆盖美国
+the alignment	线形
+the area touches	区域相接
+the axes do not cross (not even extended)	轴线不相交（延长后也不相交）
+the command stopped on an internal error	命令因内部错误中止
+the contours	等高线
+the cut objects along the axis cannot be read	无法读取沿轴线的剖切对象
+the design lies nowhere over the existing ground	设计面没有任何位置位于现状地面之上
+the design profile lacks its PVIs (object data 'pvi')	设计纵断面缺少变坡点（对象数据 'pvi'）
+the design surface (N) does not lie along the axis: make a corridor first	设计曲面（N）未沿轴线：请先创建廊道
+the drawing is too large to read whole; start Open CAD Studio with OCS_V4_SNAPSHOT_SEGMENT_SIZE=268435456	图形过大，无法整体读取；请以 OCS_V4_SNAPSHOT_SEGMENT_SIZE=268435456 启动 Open CAD Studio
+the end date lies before the start date	结束日期早于开始日期
+the feature line was not drawn	特征线未绘制
+the feature line was not redrawn	特征线未重绘
+the first two axes do not cross: give MIDDEN=x,y	前两条轴线不相交：请给出 MIDDEN=x,y
+the junction surface is empty	交叉口曲面为空
+the layer was left as it was, the restored elements got the exported style as their own property	图层保持原样，恢复的元素将导出样式作为自身属性
+the line has no heights: give HOOGTE=MAAIVELD, START= with HELLING=, or PEILEN=	该线没有高程：请给出 HOOGTE=MAAIVELD、START= 配合 HELLING=，或 PEILEN=
+the line is too short for one parking bay	线太短，放不下一个停车位
+the location's address (BAG id) is missing	缺少该位置的地址（BAG ID）
+the main road must run through the junction	主路必须穿过交叉口
+the maximum is	最大值为
+the plateau cannot be triangulated: does its outline cross itself?	台地无法三角化：其轮廓是否自相交？
+the plot (KAVEL=) must be a closed polyline	地块（KAVEL=）必须是闭合多段线
+the plot has no area	地块没有面积
+the plot has no front along the street	地块沿街没有临街面
+the plot needs at least three corners	地块至少需要三个角点
+the point cloud	点云
+the point cloud could not be read	无法读取点云
+the point cloud could not be read (network?)	无法读取点云（网络问题？）
+the polygon crosses itself	多边形自相交
+the selection is empty	所选内容为空
+the sewer has no pipes	污水管没有管段
+the sewer runs in a loop: give the pipes a flow direction without a cycle	污水管形成环路：请为管道指定无环的流向
+the side road does not connect: it is too short beside the main road	支路未连接：它在主路旁太短了
+the slope finds no ground: does the line lie on the ground, or outside the terrain?	边坡找不到地面：该线是在地面上，还是在地形之外？
+the slope has no width: is the edge already at that level?	边坡宽度为零：边缘是否已在该高程？
+the source is no alignment	数据源不是线形
+the spot heights	高程点
+the start date must lie in the future	开始日期必须在将来
+the street (STRAAT=) must be a line or polyline	街道（STRAAT=）必须是直线或多段线
+the street line has no length	街道线没有长度
+this area needs zoom level	该范围需要缩放级别
+tighter than the design turning radius of	小于设计转弯半径
+tile URL must contain {z}, {x} and {y}	瓦片 URL 必须包含 {z}、{x} 和 {y}
+tile URL without {z}, {x} and {y}	瓦片 URL 缺少 {z}、{x} 和 {y}
+tiles	瓦片
 too few coordinates in	坐标过少于
+too few cross sections with a design height	带设计高程的横断面太少
+too few manhole numbers	检查井编号过少
+too few points for a slope	点数太少，无法成坡
+too shallow	埋深过浅
+top of the foundation (formation)	基础顶面（持力层）
+transition curves	缓和曲线
+unchanged	未更改
+underside of the pavement (subgrade)	路面底面（路基）
+unexpected end	意外结束
+unknown angle unit	未知角度单位
+unknown key	未知键
+unknown kind of work:	未知作业类型：
+unknown photo	未知照片
+unknown placeholder	未知占位符
+unknown prefix	未知前缀
+unknown radius unit	未知半径单位
+unknown service	未知服务
+unknown soil unit	未知土层单元
+unknown term	未知术语
+unknown vehicle	未知车辆
+unreadable	无法读取
 unreadable geometry	无法读取的几何
+unsupported	不支持
+unsupported curve part	不支持的曲线部分
+unsupported extended geometry	不支持的扩展几何
+unsupported geometry type	不支持的几何类型
+unterminated quoted field starting on line	引号字段未闭合，起始于第
+unterminated string	字符串未闭合
 up	升高
+vehicle	车辆
+vehicles	车辆
+vehicles in the catalogue	目录中的车辆
+version	版本
+vertical	垂直
 vertical exaggeration	竖向放大
+via epsg.io	通过 epsg.io
+visiting address missing (BAG id of the nummeraanduiding)	缺少访客地址（nummeraanduiding 的 BAG ID）
+vitrified clay	陶土
+warning	警告
+warnings	警告
+water authority	水务管理部门
+with a profile	带纵断面
+with a radius in metres in a system not in metres	半径以米为单位，但坐标系不是米制
+with a removed axis taken out.	已扣除移除的轴线。
+within the limits	在限值内
+without a project location	没有项目位置
+without curve	无曲线
+writing	写入中
+years	年
 yes	是
+— choose a server —	— 请选择服务器 —
 — choose below —	— 从下方选择 —
 — none —	— 无 —

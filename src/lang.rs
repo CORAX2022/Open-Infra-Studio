@@ -80,6 +80,15 @@ pub fn next() -> Lang {
 }
 
 fn resolve() -> Lang {
+    // Unit tests must not depend on the developer's own settings.json (or on
+    // the host's interface language): a session saved as "zh" would otherwise
+    // fail every assertion written against the English wording. OPENAEC_TAAL
+    // still wins, because the IMRO probes spawn themselves per language.
+    #[cfg(test)]
+    {
+        return from_supercloud().unwrap_or(Lang::En);
+    }
+    #[allow(unreachable_code)]
     from_supercloud().or_else(from_settings).or_else(|| from_host().flatten()).unwrap_or_else(from_locale)
 }
 
