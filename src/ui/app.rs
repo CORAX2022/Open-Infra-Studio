@@ -1713,6 +1713,9 @@ impl App {
     }
 
     pub(super) fn configure_window(ctx: &egui::Context) {
+        // The bundled egui fonts have no Chinese glyphs; without this the
+        // translated labels would draw as tofu.
+        super::fonts::install(ctx);
         egui_extras::install_image_loaders(ctx);
         let mut visuals = egui::Visuals::dark();
         visuals.selection.bg_fill = ACCENT;

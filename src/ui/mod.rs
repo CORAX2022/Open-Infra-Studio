@@ -8,6 +8,7 @@
 mod app;
 mod browse;
 mod files;
+mod fonts;
 mod jobs;
 mod library;
 mod infra;
