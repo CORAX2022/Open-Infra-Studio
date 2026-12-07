@@ -2,6 +2,7 @@
 # 键取自 tr("Nederlands", "English") 的英文半边，逐字精确匹配。
 # 未收录的串在中文模式下回落到英文，不会回落成荷兰语。
 # 按 key 排序；新增一行即可，不需要改调用点。
+
  (in cut)	（挖方）
  (in fill)	（填方）
  and 	与
@@ -195,6 +196,7 @@ Enter an address, place or coordinates first	请先输入地址、地点或坐�
 Enter or Search to include worldwide results (OpenStreetMap) · arrow keys to select · Esc to close	按 Enter 或“搜索”包含全球结果（OpenStreetMap）· 方向键选择 · Esc 关闭
 Error	错误
 Estimated	估算值
+Existing situation	现状图
 Export	导出
 Export in QGIS via Data Source Manager ▸ Save connections.	在 QGIS 中通过「数据源管理器 ▸ 保存连接」导出。
 Export points	导出点
@@ -328,6 +330,7 @@ KLIC request ready to submit, not sent	KLIC 申请已就绪待提交，尚未发
 KLIC: depth unknown	KLIC：深度未知
 Kind;Material;NLCS layer;Quantity;Unit\n	类型;材质;NLCS 图层;数量;单位\n
 LAGEN: the tops must run from high to low	LAGEN：各层顶面必须由高到低排列
+LEGEND	图例
 LINE= needs at least two points	LINE= 至少需要两个点
 Label	标注
 Label (attribute)	标注（属性）
@@ -779,6 +782,7 @@ concrete	混凝土
 contact name	联系人姓名
 contour lines	等高线
 coordinate	坐标
+coordinate system	坐标系
 country	国家
 country, region or name	国家、地区或名称
 crest	坡顶
@@ -787,6 +791,7 @@ cross sections not made: BGT, KLIC and survey points along the axis cannot be re
 cut	挖方
 cut objects not recorded	挖方对象未记录
 cycle path	自行车道
+date	日期
 default	默认
 default, an estimate	默认，估算值
 degrees	度
@@ -796,6 +801,7 @@ design and existing ground	设计与现状地面
 design profile	设计纵断面
 design surface (N)	设计面（北）
 different axis order	轴线顺序不同
+discipline	专业
 ditch	边沟
 diverging	分流
 does not cover this area fully, one level coarser	未完全覆盖该范围，故采用粗一级的数据
@@ -804,6 +810,8 @@ down	降低
 drag to draw the area	拖动绘制范围
 drawing as geodata	图形作为地理数据
 drawing coordinates	图形坐标
+drawing number	图号
+drawn by	制图
 duplicate gml:id	重复的 gml:id
 e.g. bus, WB-62, Sattelzug	例如 bus、WB-62、Sattelzug
 e.g. cadastral parcels, Flurstücke, aerial, elevation, zoning Toronto…	例如地籍地块、Flurstücke、航空影像、高程、多伦多区划…
@@ -842,6 +850,7 @@ filter, e.g. VH or asfalt	过滤，例如 VH 或 asfalt
 fixed levels	固定标高
 flat ground	平地
 footway	人行道
+format	图幅
 foul water	污水
 from the TIN or height source	来自 TIN 或高程数据源
 from the file	来自文件
@@ -901,6 +910,7 @@ its definition comes once from epsg.io.	其定义仅从 epsg.io 获取一次。
 jackknife angle at full lock	满打方向时的折叠角
 kerb	路缘石
 kind of request missing (orientatie, graaf or calamiteit)	缺少申请类型（orientatie、graaf 或 calamiteit）
+landscape	横版
 lane	车道
 lanes (top surface only; the assembly has no layer build-up)	车道（仅顶面；该部件没有分层构造）
 layer	图层
@@ -1092,6 +1102,7 @@ row	行
 row skipped	行已跳过
 sag	坡谷
 sag curve	凹形竖曲线
+scale	比例
 see GIS_SERVICES	参见 GIS_SERVICES
 see GIS_VEHICLES	参见 GIS_VEHICLES
 select a closed polyline (the plot or plan area), or give KAVEL=<handle>	选择闭合多段线（地块或规划范围），或给出 KAVEL=<句柄>
@@ -1122,10 +1133,12 @@ soil model kept as	土体模型保留为
 soil units	土体单元
 soil units (NEN 9997-1 table 2.b)	土体单元（NEN 9997-1 表 2.b）
 source image	源影像
+sources	资料来源
 spot heights	高程点
 start and end date (yyyy-mm-dd) are required for a graafmelding	开挖通知（graafmelding）需要开始和结束日期（yyyy-mm-dd）
 station labels every	桩点标注间距
 stations without a ground height (buildings, water).	个桩点没有地面高程（建筑、水体）。
+status	图纸状态
 steering angle above 45°: check the path	转向角超过 45°：请检查轨迹
 step limit	步长限制
 stopped	已停止
@@ -1133,6 +1146,7 @@ stopping sight	停车视距
 storage	存储
 storm water	雨水
 street	街道
+subject	图名
 superelevation max	最大超高
 surface	曲面
 surface(s)	曲面

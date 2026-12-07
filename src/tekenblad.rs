@@ -11,6 +11,8 @@ use ocs_plugin_api::host::codec::{CadDocument, EntityType, Handle, LineWeight, L
 use ocs_plugin_api::host::XDataValue;
 
 use crate::basisdata::NlcsOptions;
+use crate::lang::{tr, tr_fmt};
+use crate::localisation::Region;
 use crate::bridge;
 use crate::emit;
 use crate::gis::crs::XY;
@@ -39,6 +41,15 @@ impl Default for SheetInfo {
             // Empty: the sources the imports into this drawing recorded.
             sources: String::new(),
         }
+    }
+}
+
+/// `dd-mm-yyyy` as the sheet stores it, rewritten to `yyyy-mm-dd`.
+fn iso_date(d: &str) -> String {
+    let parts: Vec<&str> = d.split('-').collect();
+    match parts[..] {
+        [dd, mm, yyyy] if dd.len() == 2 && mm.len() == 2 && yyyy.len() == 4 => format!("{yyyy}-{mm}-{dd}"),
+        _ => d.to_string(),
     }
 }
 
@@ -676,7 +687,16 @@ pub fn draw(site: &Site, opt: &NlcsOptions, info: &SheetInfo, source: Option<&Le
     coordinate_crosses(&mut s, site, opt.scale, f, &ma);
     north_arrow(&mut s, ma.x1 - 18.0, ma.y1 - 26.0);
     scale_bar(&mut s, ma.x0 + 10.0, ma.y0 + 10.0, opt.scale);
-    title_block(&mut s, sx, pw - 10.0, info, opt, paper, &site.crs, &site.label);
+    // Chinese projects want the ISO date and a Chinese default subject; the
+    // Dutch sheet keeps its own wording and day-month order.
+    let mut shown = info.clone();
+    if site.region == Region::China {
+        shown.date = iso_date(&shown.date);
+        if shown.subject == "Situatie bestaand" {
+            shown.subject = tr("Situatie bestaand", "Existing situation").to_string();
+        }
+    }
+    title_block(&mut s, sx, pw - 10.0, &shown, opt, paper, &site.crs, &site.label);
     // The layers in the map window, after the import this sheet may be
     // part of has placed its elements: short queries of one element each
     // (pages only in a drawing too large for its layer table), unlike the
@@ -788,7 +808,7 @@ fn scale_bar(s: &mut Sheet, x: f64, y: f64, scale: f64) {
         s.text("TEKENBLAD_SCHAALBALK", x0, y + h + 2.5, &fmt_m(v), 1.8, false);
     }
     s.text("TEKENBLAD_SCHAALBALK", x + cell_mm * cells as f64, y + h + 2.5, &format!("{} m", fmt_m(total_m)), 1.8, false);
-    s.text("TEKENBLAD_SCHAALBALK", x, y - 3.0, &format!("schaal 1:{scale}"), 1.8, true);
+    s.text("TEKENBLAD_SCHAALBALK", x, y - 3.0, &tr_fmt!("schaal 1:{scale}", "scale 1:{scale}", "比例 1:{scale}"), 1.8, true);
 }
 
 fn fmt_m(v: f64) -> String {
@@ -812,24 +832,34 @@ fn title_block(s: &mut Sheet, x0: f64, x1: f64, info: &SheetInfo, opt: &NlcsOpti
 
     // Bottom row: sources.
     let sources = if info.sources.is_empty() { bridge::sources().join(" · ") } else { info.sources.clone() };
-    label(s, x0, y0 + rows[1], "bronnen");
+    label(s, x0, y0 + rows[1], tr("bronnen", "sources"));
     value(s, x0, y0 + 4.5, if sources.is_empty() { "—" } else { &sources }, 1.8);
     // Number / status / CRS / format.
-    let cells = [("tekeningnummer", info.number.clone()), ("tekenstatus", opt.status.label().to_string()), ("coördinatenstelsel", crs.to_string()), ("formaat", format!("{paper} liggend"))];
+    let cells = [
+        (tr("tekeningnummer", "drawing number"), info.number.clone()),
+        (tr("tekenstatus", "status"), opt.status.label().to_string()),
+        (tr("coördinatenstelsel", "coordinate system"), crs.to_string()),
+        (tr("formaat", "format"), format!("{paper} {}", tr("liggend", "landscape"))),
+    ];
     for (i, (l, v)) in cells.iter().enumerate() {
         let x = x0 + w * 0.25 * i as f64;
         label(s, x, y0 + rows[2], l);
         value(s, x, y0 + rows[1] + 4.0, v, 2.5);
     }
-    let cells = [("schaal", format!("1:{}", opt.scale)), ("datum", info.date.clone()), ("getekend", info.drawn_by.clone()), ("discipline", opt.discipline.clone())];
+    let cells = [
+        (tr("schaal", "scale"), format!("1:{}", opt.scale)),
+        (tr("datum", "date"), info.date.clone()),
+        (tr("getekend", "drawn by"), info.drawn_by.clone()),
+        (tr("discipline", "discipline"), opt.discipline.clone()),
+    ];
     for (i, (l, v)) in cells.iter().enumerate() {
         let x = x0 + w * 0.25 * i as f64;
         label(s, x, y0 + rows[3], l);
         value(s, x, y0 + rows[2] + 4.0, v, 2.5);
     }
-    label(s, x0, y0 + rows[4], "onderwerp");
+    label(s, x0, y0 + rows[4], tr("onderwerp", "subject"));
     value(s, x0, y0 + rows[3] + 6.0, &info.subject, 3.5);
-    label(s, x0, y0 + rows[5], "project");
+    label(s, x0, y0 + rows[5], tr("project", "project"));
     value(s, x0, y0 + rows[4] + 6.0, if info.project.is_empty() { place } else { &info.project }, 3.5);
     value(s, x0, y0 + rows[5] + 9.5, "OPEN INFRA", 5.0);
     s.text("TEKENBLAD_TITELBLOK", x1 - 2.0 - 40.0, y0 + rows[5] + 9.5, "NLCS 5.02", 2.5, true);
@@ -1060,7 +1090,7 @@ fn legend(s: &mut Sheet, drawn: &[Layer], x0: f64, x1: f64, y0: f64, y1: f64) ->
     rows.dedup_by(|a, b| a.0.name.eq_ignore_ascii_case(&b.0.name));
     let (layers, keys): (Vec<&Layer>, Vec<(String, String, [String; 3])>) = rows.into_iter().unzip();
     let labels = legend_labels(&keys);
-    s.text("LEGENDA", x0, y1 - 3.0, "LEGENDA", 3.5, true);
+    s.text("LEGENDA", x0, y1 - 3.0, tr("LEGENDA", "LEGEND"), 3.5, true);
     let groups: Vec<&str> = keys.iter().map(|k| k.0.as_str()).collect();
     let top = y1 - 12.0;
     let total = layers.len();
@@ -1297,6 +1327,22 @@ pub(crate) mod test_drawing {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn iso_date_rewrites_the_dutch_day_first_date() {
+        assert_eq!(iso_date("07-12-2026"), "2026-12-07");
+        assert_eq!(iso_date("2026-12-07"), "2026-12-07");
+        assert_eq!(iso_date("vandaag"), "vandaag");
+    }
+
+    #[test]
+    fn the_sheet_labels_have_chinese_wording() {
+        assert_eq!(crate::lang_zh::lookup("sources"), Some("资料来源"));
+        assert_eq!(crate::lang_zh::lookup("subject"), Some("图名"));
+        assert_eq!(crate::lang_zh::lookup("LEGEND"), Some("图例"));
+    }
+
     use super::*;
     use ocs_plugin_api::host::codec::Color;
 
