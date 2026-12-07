@@ -228,7 +228,7 @@ pub fn language_switch(ui: &mut egui::Ui) {
     let next = lang::next();
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Taal", "Language")).small().weak());
-        for (l, label) in [(Lang::Nl, "NL"), (Lang::En, "EN")] {
+        for (l, label) in [(Lang::Nl, "NL"), (Lang::En, "EN"), (Lang::Zh, "中文")] {
             if ui.selectable_label(next == l, RichText::new(label).small()).on_hover_text(tr("Geldt na een herstart van Open CAD Studio.", "Takes effect after restarting Open CAD Studio.")).clicked() && next != l {
                 if let Err(e) = lang::save(l) {
                     bridge::error(&e);
@@ -242,6 +242,7 @@ pub fn language_switch(ui: &mut egui::Ui) {
         let note = match next {
             Lang::En => tr("Na een herstart van Open CAD Studio wordt de taal Engels.", "After restarting Open CAD Studio the language becomes English."),
             Lang::Nl => tr("Na een herstart van Open CAD Studio wordt de taal Nederlands.", "After restarting Open CAD Studio the language becomes Dutch."),
+            Lang::Zh => tr("Na een herstart van Open CAD Studio wordt de taal Chinees.", "After restarting Open CAD Studio the language becomes Chinese."),
         };
         ui.label(RichText::new(note).small().color(Color32::from_rgb(229, 192, 123)));
     }

@@ -78,7 +78,7 @@ impl Vehicle {
     pub fn name(&self) -> &str {
         match lang::current() {
             Lang::Nl => &self.name_nl,
-            Lang::En => &self.name_en,
+            Lang::En | Lang::Zh => &self.name_en,
         }
     }
 

@@ -274,9 +274,9 @@ impl<'a> Attempts<'a> {
                     let limited = self.paused_until(i) > now;
                     vec![match (limited, lang) {
                         (true, Lang::Nl) => "niet geprobeerd: deze server vroeg via een andere naam om een pauze".into(),
-                        (true, Lang::En) => "not tried: this server asked for a pause via another name".into(),
+                        (true, Lang::En) | (true, Lang::Zh) => "not tried: this server asked for a pause via another name".into(),
                         (false, Lang::Nl) => format!("niet geprobeerd: tijdslimiet van {DEADLINE_S} s bereikt"),
-                        (false, Lang::En) => format!("not tried: time limit of {DEADLINE_S} s reached"),
+                        (false, Lang::En) | (false, Lang::Zh) => format!("not tried: time limit of {DEADLINE_S} s reached"),
                     }]
                 } else {
                     f.iter().map(|(x, _)| x.describe(lang)).collect()
@@ -286,7 +286,7 @@ impl<'a> Attempts<'a> {
             .collect();
         match lang {
             Lang::Nl => format!("OpenStreetMap (Overpass): geen enkele server gaf bruikbare gegevens — probeer het later opnieuw. {}.", per_server.join("; ")),
-            Lang::En => format!("OpenStreetMap (Overpass): no server returned usable data — please try again later. {}.", per_server.join("; ")),
+            crate::lang::Lang::En | crate::lang::Lang::Zh => format!("OpenStreetMap (Overpass): no server returned usable data — please try again later. {}.", per_server.join("; ")),
         }
     }
 }
@@ -370,7 +370,7 @@ impl Fetched {
     pub fn attribution(&self, lang: Lang) -> String {
         let osm = match lang {
             Lang::Nl => "© OpenStreetMap-bijdragers, ODbL",
-            Lang::En => "© OpenStreetMap contributors, ODbL",
+            crate::lang::Lang::En | crate::lang::Lang::Zh => "© OpenStreetMap contributors, ODbL",
         };
         if self.from_tiles { format!("{}; {osm}", super::openfreemap::ATTRIBUTION) } else { osm.to_string() }
     }
@@ -387,7 +387,7 @@ pub fn fetch(site: &Site, themes: &[&Theme], whole: bool, progress: &dyn Fn(Stri
     if !tiled.is_empty() {
         progress(match lang {
             Lang::Nl => "OpenStreetMap ophalen via OpenFreeMap…".to_string(),
-            Lang::En => "Fetching OpenStreetMap via OpenFreeMap…".to_string(),
+            crate::lang::Lang::En | crate::lang::Lang::Zh => "Fetching OpenStreetMap via OpenFreeMap…".to_string(),
         });
         let ids: Vec<&str> = tiled.iter().map(|&i| themes[i].id).collect();
         match super::openfreemap::fetch(site.bbox_lonlat()?, &ids, whole, progress) {
@@ -407,14 +407,14 @@ pub fn fetch(site: &Site, themes: &[&Theme], whole: bool, progress: &dyn Fn(Stri
                     let names: Vec<&str> = t.unsure.iter().filter_map(|id| themes.iter().find(|th| th.id == *id)).map(|th| crate::lang::tr(th.label, th.label_en)).collect();
                     progress(match lang {
                         Lang::Nl => format!("{} niet volledig in de OpenFreeMap-tegels; verder via Overpass…", names.join(", ")),
-                        Lang::En => format!("{} not complete in the OpenFreeMap tiles; continuing via Overpass…", names.join(", ")),
+                        crate::lang::Lang::En | crate::lang::Lang::Zh => format!("{} not complete in the OpenFreeMap tiles; continuing via Overpass…", names.join(", ")),
                     });
                 }
             }
             Err(e) => {
                 progress(match lang {
                     Lang::Nl => format!("OpenFreeMap niet bereikbaar ({e}); verder via Overpass…"),
-                    Lang::En => format!("OpenFreeMap unavailable ({e}); continuing via Overpass…"),
+                    crate::lang::Lang::En | crate::lang::Lang::Zh => format!("OpenFreeMap unavailable ({e}); continuing via Overpass…"),
                 });
                 rest.extend(tiled);
                 rest.sort_unstable();
@@ -455,9 +455,9 @@ fn fetch_overpass(site: &Site, themes: &[&Theme], progress: &dyn Fn(String)) -> 
             let wait_s = wait.as_secs_f64().ceil() as u64;
             progress(match (attempts.failed[i].last(), lang) {
                 (Some((f, _)), Lang::Nl) => format!("{h}: {}; opnieuw over {wait_s} s…", f.describe(lang)),
-                (Some((f, _)), Lang::En) => format!("{h}: {}; retrying in {wait_s} s…", f.describe(lang)),
+                (Some((f, _)), Lang::En) | (Some((f, _)), Lang::Zh) => format!("{h}: {}; retrying in {wait_s} s…", f.describe(lang)),
                 (None, Lang::Nl) => format!("{h}: deze server vroeg via een andere naam om een pauze; proberen over {wait_s} s…"),
-                (None, Lang::En) => format!("{h}: this server asked for a pause via another name; trying in {wait_s} s…"),
+                (None, Lang::En) | (None, Lang::Zh) => format!("{h}: this server asked for a pause via another name; trying in {wait_s} s…"),
             });
             std::thread::sleep(wait);
             // Choose again: time has passed, and the deadline may be too.
@@ -465,7 +465,7 @@ fn fetch_overpass(site: &Site, themes: &[&Theme], progress: &dyn Fn(String)) -> 
         }
         progress(match lang {
             Lang::Nl => format!("OpenStreetMap ophalen via {h}… (kan even duren)"),
-            Lang::En => format!("Fetching OpenStreetMap via {h}… (may take a while)"),
+            crate::lang::Lang::En | crate::lang::Lang::Zh => format!("Fetching OpenStreetMap via {h}… (may take a while)"),
         });
         // The deadline holds for the moment of sending, after the progress
         // callback; past it, choosing again ends the import.

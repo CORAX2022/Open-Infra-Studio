@@ -37,7 +37,7 @@ macro_rules! t {
     ($nl:literal, $en:literal $(, $a:expr)* $(,)?) => {
         match crate::lang::current() {
             crate::lang::Lang::Nl => format!($nl $(, $a)*),
-            crate::lang::Lang::En => format!($en $(, $a)*),
+            crate::lang::Lang::En | crate::lang::Lang::Zh => format!($en $(, $a)*),
         }
     };
 }

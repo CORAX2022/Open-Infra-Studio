@@ -29,6 +29,7 @@ pub mod bestand;
 pub mod plannen;
 pub mod bijwerken;
 pub mod lang;
+pub mod lang_zh;
 pub mod localisation;
 pub mod library;
 pub mod riolering;

@@ -1,0 +1,482 @@
+# 中文界面词表：English<TAB>中文
+# 键取自 tr("Nederlands", "English") 的英文半边，逐字精确匹配。
+# 未收录的串在中文模式下回落到英文，不会回落成荷兰语。
+# 按 key 排序；新增一行即可，不需要改调用点。
+
+ (in cut)	（挖方）
+ (in fill)	（填方）
+ and 	与
+AHN covers the Netherlands only.	AHN 仅覆盖荷兰。
+AHN elevation	AHN 高程
+AHN elevations, profiles and point cloud	AHN 高程、纵断面与点云
+AHN has no elevations here	此处没有 AHN 高程
+AHN point cloud	AHN 点云
+Add	添加
+Add server	添加服务
+Add to my servers	加入我的服务
+Aerial photo at	航摄影像于
+After saving	保存后
+Alignment	导线
+All categories	全部分类
+All layers	全部图层
+All regions	全部区域
+All themes	全部专题
+Application	应用
+Area	面积
+Area (m²)	面积（m²）
+Area width × height (m)	范围宽 × 高（m）
+At this location	此处
+Axis	轴线
+BGT change	BGT 变更
+BGT mutation	BGT 变更记录
+BGT update: removed objects	BGT 更新：已移除对象
+BGT updated	BGT 已更新
+BGT · Cadastre · KLIC	BGT · 地籍 · KLIC
+BGT, cadastre and KLIC in NLCS format	NLCS 格式的 BGT、地籍与 KLIC
+BGT/BRK discipline	BGT/BRK 专业
+BRO along the section	沿断面的 BRO
+BRO: invalid location coordinates	BRO：位置坐标无效
+Belgium (Flanders)	比利时（法兰德斯）
+Bill of quantities	工程量清单
+Block	图块
+Bounds and placement	范围与定位
+Browse…	浏览…
+Building	建筑
+CPTs	静力触探
+CPTs and boreholes (BRO)	静力触探与钻孔（BRO）
+CRS	坐标系
+Cadastral map (BRK)	地籍图（BRK）
+Calculate	计算
+Calculating quantities…	正在计算工程量…
+Cancel	取消
+Cant (mm)	超高（mm）
+Cant diagram	超高图
+Carriageway	车行道
+Catalogue	目录
+Catalogue of all vehicles	全部车型目录
+Catalogue of this category	本类别目录
+Catchments	汇水区
+Category	类别
+Check	检查
+Checking drawing…	正在检查图形…
+Choose a plan	选择规划图
+Choose a service in the results.	在结果中选择一个服务。
+Civil — settings	土木 — 设置
+Clear	清空
+Clear preview	清除预览
+Click Calculate.	点击「计算」。
+Click Check.	点击「检查」。
+Clip to the import area	裁剪到导入范围
+Close	关闭
+Colour (ACI)	颜色（ACI）
+Colouring the terrain…	正在着色地形…
+Command:	命令：
+Comparing…	正在比较…
+Connect to an existing library object	连接到已有资料库对象
+Contour lines	等高线
+Contours	等高线
+Contours (ground surface)	等高线（地面）
+Contours every	等高线间隔
+Convert coordinates	坐标转换
+Converting	正在转换
+Coordinate reference system (CRS)	坐标参照系（CRS）
+Coordinate system	坐标系
+Coordinates	坐标
+Coordinates in the drawing	图形中的坐标
+Copy with GEODATA written	复制并写入 GEODATA
+Count	数量
+Coverage	覆盖范围
+Create TIN	创建 TIN
+Create alignment	创建导线
+Creating BGT change…	正在创建 BGT 变更…
+Crest	凸形竖曲线顶点
+Cross sections every	横断面间隔
+Custom servers	自定义服务
+Cut	挖方
+Cut and fill (design against existing)	挖填方（设计对现状）
+Data authority	数据主管部门
+Default region	默认区域
+Design (m)	设计高程（m）
+Design profile	设计纵断面
+Design profile: curve	设计纵断面：竖曲线
+Dike body	堤身
+Dimensions	尺寸
+Discard changes and close the window	放弃更改并关闭窗口
+Distance (m)	距离（m）
+Download selected plan	下载所选规划
+Downloading plan features…	正在下载规划要素…
+Draw area	绘制范围
+Drawing	图形
+Drawing BGT features…	正在绘制 BGT 要素…
+Drawing KLIC features…	正在绘制 KLIC 要素…
+Drawing cadastral features…	正在绘制地籍要素…
+Drawing number	图号
+Drawing scale (for text heights)	出图比例（用于文字高度）
+Drawing sheet	图纸
+Drawing sheet…	图纸…
+Drawing standard NLCS 5.02	制图标准 NLCS 5.02
+Drawing status	图形状态
+Drawing the corridor…	正在绘制走廊…
+Drawing the mesh…	正在绘制网格…
+Drawing the profile…	正在绘制纵断面…
+Drawing the settlement map…	正在绘制沉降图…
+Drawing the sewers…	正在绘制管网…
+Drawing the soil profile…	正在绘制土质断面…
+Drawing the terrain…	正在绘制地形…
+Drawing units per metre	每米图形单位
+Drawn by	绘制
+Dutch base data	荷兰基础数据
+Dutch maps	荷兰地图
+Dutch vector data	荷兰矢量数据
+EPSG code	EPSG 代码
+Earthwork TIN to TIN	TIN 之间土方
+Earthworks	土方工程
+Earthworks: grid	土方：网格
+Elevation	高程
+Elevation analysis	高程分析
+Elevation labels	高程注记
+English	英语
+Error	错误
+Estimated	估算值
+Export	导出
+Export points	导出点
+Exporting to	正在导出到
+Extent	范围
+Fade	渐隐
+Feature attributes (XDATA)	要素属性（XDATA）
+Feature line	特征线
+Feature line labels	特征线标注
+Feature type	要素类型
+Feature types	要素类型
+Fetch capabilities again	重新读取服务能力
+Fetch the definition from epsg.io	从 epsg.io 获取定义
+Fetching AHN data…	正在获取 AHN 数据…
+Fetching BGT data…	正在获取 BGT 数据…
+Fetching CPTs and boreholes (BRO)	正在获取静力触探与钻孔（BRO）
+Fetching OpenStreetMap data…	正在获取 OpenStreetMap 数据…
+Fetching capabilities…	正在读取服务能力…
+Fetching elevation tiles	正在获取高程瓦片
+Fetching features…	正在获取要素…
+Fetching map part	正在获取地图范围
+Fetching preview…	正在获取预览…
+File	文件
+File format	文件格式
+Fill	填方
+Fill per cell…	按网格填方…
+Filter	筛选
+Filter by name or title…	按名称或标题筛选…
+Find a place or address	查找地点或地址
+Find plans	查找规划图
+Find plans at the project location	在项目位置查找规划图
+Finding plans…	正在查找规划图…
+Findings	检查结论
+Flow directions (Priority-Flood, D8)…	流向（Priority-Flood，D8）…
+Format	格式
+Full path to .gml	.gml 完整路径
+GEODATA not set for	尚未设置 GEODATA：
+GIS file	GIS 文件
+GIS_POINT_CLOUD cancelled.	已取消 GIS_POINT_CLOUD。
+GML: Point expects one coordinate	GML：Point 只接受一个坐标
+GML: incomplete coordinate in pos	GML：pos 中的坐标不完整
+GML: incomplete coordinate in posList	GML：posList 中的坐标不完整
+GML: incomplete coordinates tuple	GML：坐标元组不完整
+GWSW sewers	地下管网（GWSW）
+GeoPackage layer	GeoPackage 图层
+Geographic location	地理位置
+Geolocation	地理位置
+Grade / curve	坡度 / 竖曲线
+Grid	网格
+Grid cell	网格单元
+Grid from the TIN…	由 TIN 生成网格…
+Ground	地面
+Ground (m)	地面高程（m）
+Ground along	沿线地面高程
+Ground along the line…	沿线地面高程…
+Ground around the plateau…	平台周边地面高程…
+Ground level	地面标高
+Ground level (m)	地面标高（m）
+Heights along the axis	沿轴线的高程
+Heights along the profile:	沿纵断面的高程：
+Heights from the surface…	由曲面取高程…
+IL	初始线
+INPUT	输入
+Import BGT	导入 BGT
+Import Dutch reference datasets (PDOK)	导入荷兰参考数据集（PDOK）
+Import OpenStreetMap	导入 OpenStreetMap
+Import PDOK data	导入 PDOK 数据
+Import QGIS connections	导入 QGIS 连接
+Import a GIS file	导入 GIS 文件
+Import all pixels	导入全部像元
+Import all points	导入全部点
+Import area (bounds)	导入范围
+Import cadastre	导入地籍
+Import coarser (recommended)	导入较粗数据（推荐）
+Import location data	导入位置数据
+Import not removed	导入未移除
+Import point cloud	导入点云
+Import preview	导入预览
+Import reference data	导入参考数据
+Import settings	导入设置
+Importing	正在导入
+Importing GML…	正在导入 GML…
+Importing…	正在导入…
+Infrastructure	基础设施
+Infrastructure library	基础设施资料库
+Input	输入
+Insert into drawing	插入图形
+International	国际
+Invalid WMS extent.	WMS 范围无效。
+Invalid WMS resolution.	WMS 分辨率无效。
+Invalid WMS source projection.	WMS 源投影无效。
+Invalid source projection of the tiles.	瓦片源投影无效。
+Invert (m)	管底标高（m）
+Junction	交汇点
+KLIC delivery	KLIC 交付
+KLIC delivery (WIBON, IMKL 2.0)	KLIC 交付（WIBON，IMKL 2.0）
+KLIC discipline	KLIC 专业
+KLIC folder	KLIC 文件夹
+KLIC notification	KLIC 通知
+KLIC request	KLIC 申请
+KLIC: depth unknown	KLIC：深度未知
+Label	标注
+Label (attribute)	标注（属性）
+Labels	标注
+Language	语言
+Latitude / longitude	纬度 / 经度
+Layer	图层
+Layers	图层
+Length (m)	长度（m）
+Length, slope	长度、坡度
+Library	资料库
+Licence	许可协议
+Line colour (layer)	线颜色（图层）
+Load	载入
+Load 2D vector data with WFS	用 WFS 载入二维矢量数据
+Load into the drawing	载入图形
+Load raster data with WMS / TMS	用 WMS / TMS 载入栅格数据
+Loading CRS…	正在加载坐标系…
+Local IMRO GML file	本地 IMRO GML 文件
+Localisation	本地化
+Location	位置
+Lock map layers	锁定地图图层
+Longest triangle edge	最长三角边
+Longitudinal profile	纵断面
+MATCH LINE	接图线
+MSL	平均海平面
+Main dimension	主尺寸
+Making blocks	正在生成图块
+Manage servers	管理服务
+Manhole	检查井
+Map	地图
+Map at	地图于
+Map in colour bands…	分带着色地图…
+Maps & data	地图与数据
+Mass (m³)	方量（m³）
+Material	材料
+Max. features	最多要素数
+Maximum number of features	要素数上限
+Mesh	网格
+My servers	我的服务
+NETHERLANDS	荷兰
+NLCS check	NLCS 校验
+NLCS compliant	符合 NLCS
+NLCS layers	NLCS 图层
+NLCS quantities	NLCS 工程量
+NLCS++ check (utilities)	NLCS++ 校验（管线）
+NLCS++ delivery (XML)	NLCS++ 交付（XML）
+Name	名称
+Names and house numbers as text	以文字标注名称与门牌号
+Netherlands	荷兰
+No findings: the drawing follows NLCS.	未发现问题：图形符合 NLCS。
+No items found	未找到条目
+No labels to update (CIV_LABELS).	没有需更新的标注（CIV_LABELS）。
+No project location yet: set it first.	尚无项目位置：请先设置。
+No replacement sewer entities to add.	没有可添加的替换管网实体。
+No vehicle found.	未找到车型。
+Not all profile elements were added.	并非全部纵断面元素都已添加。
+Not set	未设置
+Not valid XML	不是有效的 XML
+Note	注释
+Nothing added	未添加任何内容
+OCS did not attach the point cloud	OCS 未挂接点云
+OCS did not confirm the added entities	OCS 未确认已添加的实体
+OCS did not return the current layer	OCS 未返回当前图层
+OCS did not return the placed map images	OCS 未返回已放置的影像
+OK and import	确定并导入
+Offset alignment	偏移导线
+Offsets (m, left < 0)	偏移（m，左为负）
+One layer per GeoPackage layer	每个 GeoPackage 图层生成一个图层
+Open	打开
+Open Infra cannot open this file type:	Open Infra 无法打开该文件类型：
+Open Infra export recognised	已识别 Open Infra 导出
+Open Infra export restored	已还原 Open Infra 导出
+Open Infra: vehicle catalogue	Open Infra：车型目录
+Open QGIS connections	打开 QGIS 连接
+Open a GIS file	打开 GIS 文件
+Open a KLIC delivery	打开 KLIC 交付
+Open a geodata file	打开地理数据文件
+Open an IMRO GML file	打开 IMRO GML 文件
+Open file	打开文件
+Open on the WFS page	在 WFS 页面打开
+Open on the WMS page	在 WMS 页面打开
+Open regional services	打开区域服务
+Open source	开源
+Origin X / Y (m)	原点 X / Y（m）
+Other service (URL)	其他服务（URL）
+Output	输出
+Own port	自有端口
+PDOK aerial photo	PDOK 航摄影像
+PDOK catalogue	PDOK 目录
+Parking bays	停车位
+Parking bays: next point [Enter = done]	停车位：下一点 [回车 = 完成]
+Pavement	铺装
+Pavement edge	路缘石
+Pavement surface	铺装面层
+Pick in drawing	在图形中拾取
+Pipe	管道
+Place / connect	放置 / 连接
+Place GML in drawing	将 GML 放入图形
+Place plan in drawing	将规划图放入图形
+Placement in project coordinates (m)	按项目坐标定位（m）
+Placing plan…	正在放置规划图…
+Plain GIS import	普通 GIS 导入
+Plan view	平面图
+Plot scale 1:	出图比例 1:
+Point cloud	点云
+Point cloud (COPC)	点云（COPC）
+Point info	点信息
+Points	点
+Ponds	水塘
+Predefined server	预置服务
+Prepare KLIC request	准备 KLIC 申请
+Preparing KLIC request	正在准备 KLIC 申请
+Preview shown on the map.	预览已显示在地图上。
+Profile	纵断面
+Profile element not removed:	纵断面元素未移除：
+Profiles	纵断面
+Project location	项目位置
+Project location missing	缺少项目位置
+Project region	项目区域
+Project-specific	项目专用
+Provider	提供方
+Quantities	工程量
+Read	读取
+Read KLIC deliveries automatically	自动读取 KLIC 交付
+Read again	重新读取
+Read again in this system	在本系统中重新读取
+Reading	正在读取
+Reading KLIC delivery…	正在读取 KLIC 交付…
+Reading surfaces…	正在读取曲面…
+Reading the AHN index…	正在读取 AHN 索引…
+Reading the drawing…	正在读取图形…
+Reading the file…	正在读取文件…
+Ready.	就绪。
+Reference data…	参考数据…
+Region	区域
+Relative — origin = 0,0	相对 — 原点 = 0,0
+Remove	移除
+Remove import	移除导入
+Repair	修复
+Repairing…	正在修复…
+Replace labels	替换标注
+Report empty layers	报告空图层
+Reprojecting map image to	正在将影像重投影到
+Reprojecting the photo…	正在重投影影像…
+Requested in	请求坐标系
+Resampling heights…	正在重采样高程…
+Resolution	分辨率
+Restore the drawing (recommended)	还原图形（推荐）
+Restoring:	正在还原：
+Restoring…	正在还原…
+Result	结果
+Results	结果
+Retrying map part	正在重试地图范围
+Roundabout	环形交叉
+SERVICE CRS	服务坐标系
+Save CSV	保存 CSV
+Save report	保存报告
+Save the project location in the drawing	将项目位置保存到图形
+Scale	比例
+Search	搜索
+Searching…	正在搜索…
+Select	选择
+Select at least one point cloud class.	请至少选择一个点云类别。
+Select duplicates	选择重复项
+Select these entities in the drawing	在图形中选择这些实体
+Selected entities only	仅所选实体
+Servers	服务
+Service	服务
+Services worldwide	全球服务
+Set the project location first.	请先设置项目位置。
+Settings	设置
+Shoulder	土路肩
+Slope	坡度
+Soil profile	土质断面
+Spatial plans	空间规划
+Spot heights	高程点
+Station	桩号
+Suggestions…	建议…
+Swept path	转弯轨迹
+Test — fetch and display	测试：取回并显示
+United States	美国
+Update BGT	更新 BGT
+Update labels	更新标注
+Vehicles	车辆
+Web server / request	Web 服务 / 请求
+absolute	绝对
+adverse slope	反坡
+alignment(s)	导线
+and	与
+and reprojected to	并重投影到
+assembly	装配
+axis	轴线
+built in	内置
+changed	已修改
+colour	颜色
+crest curve	凸形竖曲线
+design surface (N)	设计面（北）
+ditch	边沟
+down	降低
+empty area	空区域
+entities	实体
+entities on	实体位于
+feature	要素
+feature lines	特征线
+features	要素
+features read	已读取要素
+given	给定
+grid	网格
+invalid number in	无效数字于
+kerb	路缘石
+layer	图层
+layers	图层
+left	左
+line	线
+linetype	线型
+major contour every	计曲线间隔
+memory	内存
+needs authentication	需要身份认证
+no	否
+no capabilities	无服务能力
+no drawable geometry	无可绘制几何
+no drawing active	无活动图形
+no layer	无图层
+objects	对象
+on layer	在图层
+points	点
+relative	相对
+right	右
+row	行
+sag curve	凹形竖曲线
+shortage	缺额
+skipped	已跳过
+source image	源影像
+surplus	盈余
+terrain	地形
+too few coordinates in	坐标过少于
+unreadable geometry	无法读取的几何
+up	升高
+vertical exaggeration	竖向放大
+yes	是
+— choose below —	— 从下方选择 —
+— none —	— 无 —

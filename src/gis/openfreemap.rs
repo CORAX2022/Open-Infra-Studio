@@ -930,7 +930,7 @@ fn get_tiles(template: &str, tiles: &[(i64, i64)], progress: &dyn Fn(String)) ->
             }
             progress(match current() {
                 Lang::Nl => format!("OpenFreeMap-tegels {}/{total}…", done.len()),
-                Lang::En => format!("OpenFreeMap tiles {}/{total}…", done.len()),
+                Lang::En | Lang::Zh => format!("OpenFreeMap tiles {}/{total}…", done.len()),
             });
         }
         Ok(())

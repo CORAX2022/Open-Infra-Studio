@@ -1,9 +1,14 @@
-//! Interface language: Dutch or English.
+//! Interface language: Dutch, English or Chinese.
 //!
 //! Open Infra started as a Dutch tool; it is used worldwide, so new parts of
 //! the interface come in both languages. The choice is `language` in
-//! `<config>/OpenCADStudio/open-infra/settings.json` ("nl" or "en"); without
-//! it the system locale decides (`nl*` → Dutch, anything else → English).
+//! `<config>/OpenCADStudio/open-infra/settings.json` ("nl", "en" or "zh");
+//! without it the system locale decides (`nl*` → Dutch, `zh*` → Chinese,
+//! anything else → English).
+//!
+//! Chinese is a third choice on top of the existing two-language call sites:
+//! `tr(nl, en)` looks the English half up in [`crate::lang_zh`] and falls back
+//! to English when a line has no translation yet.
 //! In the OpenAEC SuperCloud the user's language there (`OPENAEC_TAAL`)
 //! comes first.
 
@@ -13,6 +18,7 @@ use std::sync::OnceLock;
 pub enum Lang {
     Nl,
     En,
+    Zh,
 }
 
 fn from_settings() -> Option<Lang> {
@@ -25,6 +31,8 @@ fn parse(code: &str) -> Option<Lang> {
     let c = code.trim().to_ascii_lowercase();
     if c.starts_with("nl") {
         Some(Lang::Nl)
+    } else if c.starts_with("zh") || c.starts_with("cn") {
+        Some(Lang::Zh)
     } else if c.starts_with("en") {
         Some(Lang::En)
     } else {
@@ -36,7 +44,7 @@ fn from_locale() -> Lang {
     for var in ["LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
         if let Ok(v) = std::env::var(var) {
             if !v.is_empty() {
-                return if v.to_ascii_lowercase().starts_with("nl") { Lang::Nl } else { Lang::En };
+                return parse(&v).unwrap_or(Lang::En);
             }
         }
     }
@@ -56,7 +64,7 @@ fn from_host() -> Option<Option<Lang>> {
     let path = crate::gis::servers::config_dir().parent()?.join("settings.json");
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
     let code = v.get("language")?.as_str()?;
-    Some(if code.eq_ignore_ascii_case("system") { None } else { Some(if code.to_ascii_lowercase().starts_with("nl") { Lang::Nl } else { Lang::En }) })
+    Some(if code.eq_ignore_ascii_case("system") { None } else { Some(parse(code).unwrap_or(Lang::En)) })
 }
 
 /// The interface language, decided once per session.
@@ -78,7 +86,12 @@ fn resolve() -> Lang {
 /// Store the language for the next session (the ribbon is built at load).
 pub fn save(lang: Lang) -> Result<(), String> {
     crate::settings::update(&crate::settings::path(), |settings| {
-        settings.insert("language".into(), if lang == Lang::Nl { "nl" } else { "en" }.into());
+        let code = match lang {
+            Lang::Nl => "nl",
+            Lang::En => "en",
+            Lang::Zh => "zh",
+        };
+        settings.insert("language".into(), code.into());
     })
 }
 
@@ -98,6 +111,7 @@ pub fn tr<'a>(nl: &'a str, en: &'a str) -> &'a str {
     match current() {
         Lang::Nl => nl,
         Lang::En => en,
+        Lang::Zh => crate::lang_zh::lookup(en).unwrap_or(en),
     }
 }
 
@@ -106,7 +120,11 @@ macro_rules! tr_format {
     ($nl:literal, $en:literal $(, $args:expr)* $(,)?) => {
         match $crate::lang::current() {
             $crate::lang::Lang::Nl => format!($nl $(, $args)*),
-            $crate::lang::Lang::En => format!($en $(, $args)*),
+            // Formatted messages keep their English wording until a translated
+            // template exists; the alternative is a runtime formatter, which
+            // std does not offer. Static labels do go through `tr` and are
+            // translated in `lang_zh`.
+            $crate::lang::Lang::En | $crate::lang::Lang::Zh => format!($en $(, $args)*),
         }
     };
 }
@@ -122,5 +140,8 @@ mod tests {
         assert_eq!(parse("nl_NL.UTF-8"), Some(Lang::Nl));
         assert_eq!(parse("EN"), Some(Lang::En));
         assert_eq!(parse("de_DE"), None);
+        assert_eq!(parse("zh_CN.UTF-8"), Some(Lang::Zh));
+        assert_eq!(parse("CN"), Some(Lang::Zh));
+        assert_eq!(parse("zh"), Some(Lang::Zh));
     }
 }
