@@ -720,7 +720,7 @@ mod tests {
         };
         let result = ids(&services, &query);
         let cn = result.iter().filter(|i| i.as_str().starts_with("w-cn-tianditu-")).count();
-        let expected = if crate::gis::servers::tianditu_key().is_some() { 5 } else { 0 };
+        let expected = if crate::gis::servers::tianditu_key().is_some() { 6 } else { 0 };
         assert_eq!(cn, expected, "天地图 entries follow the configured key");
         assert!(!result.iter().any(|i| i.as_str().starts_with("nl-")));
         assert!(result.iter().any(|i| i.as_str().starts_with("w-global-")));

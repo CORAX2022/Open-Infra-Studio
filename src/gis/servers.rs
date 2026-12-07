@@ -348,7 +348,14 @@ fn china_presets_carry_the_tianditu_key_placeholder() {
     let raw = include_str!("../../assets/servers/world.json");
     let list: Vec<WorldPreset> = serde_json::from_str(raw).unwrap();
     let cn: Vec<&WorldPreset> = list.iter().filter(|p| p.country == "CN").collect();
-    assert_eq!(cn.len(), 5, "expected five 天地图 presets");
+    assert_eq!(cn.len(), 6, "expected six 天地图 presets");
+    let layers: Vec<String> = cn
+        .iter()
+        .map(|p| p.url.split("T=").nth(1).unwrap().split('&').next().unwrap().to_string())
+        .collect();
+    for want in ["vec_w", "img_w", "ter_w", "cta_w", "cva_w", "cia_w"] {
+        assert!(layers.iter().any(|l| l == want), "missing {want}: {layers:?}");
+    }
     for p in cn {
         assert!(p.url.contains("t{s}.tianditu.gov.cn"), "{}", p.id);
         assert!(p.url.contains("{tk}"), "{}", p.id);
