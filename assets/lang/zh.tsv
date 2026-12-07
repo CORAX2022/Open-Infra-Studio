@@ -731,7 +731,7 @@ apartment	公寓
 arc too large to draw within the tolerance	圆弧过大，超出容差无法绘制
 arcs and circles pass through their transformed points, ellipses became polylines, sizes and angles follow the local scale and rotation.	圆弧和圆经过其变换后的点，椭圆变为多段线，尺寸和角度随局部比例和旋转变化。
 area and frontage must be larger than 0	面积和临街长度必须大于 0
-areas	面
+areas	个面
 areas with a precaution requirement (hatched on ZZ-GRENS)	有防护要求的区域（在 ZZ-GRENS 上以填充表示）
 assembly	装配
 at least three vertices needed	至少需要三个顶点
@@ -809,14 +809,14 @@ e.g. bus, WB-62, Sattelzug	例如 bus、WB-62、Sattelzug
 e.g. cadastral parcels, Flurstücke, aerial, elevation, zoning Toronto…	例如地籍地块、Flurstücke、航空影像、高程、多伦多区划…
 edge of the surface	曲面边缘
 edges do not join	边未接合
-elements	要素
+elements	个要素
 elements approximated, as the drawing has another coordinate system than the export	元素已近似处理，因为图形坐标系与导出时不同
 elements on	要素
 elevation tiles (not a map image)	高程瓦片（不是地图图像）
 ellipse with edges other than lines	椭圆的边不是直线
 empty area	空区域
 empty geometry	空几何
-entities	实体
+entities	个图元
 entities on	实体位于
 error	错误
 error(s), not yet submittable	个错误，尚不可提交
@@ -833,8 +833,8 @@ extent unknown	范围未知
 external reference is unsupported	不支持外部参照
 feature	要素
 feature lines	特征线
-features	要素
-features read	已读取要素
+features	个要素
+features read	个要素
 fetching	获取中
 file	文件
 fill	填方
@@ -896,7 +896,7 @@ invalid location coordinates	无效的位置坐标
 invalid nil value in	无效空值，位于
 invalid number in	无效数字于
 invalid xsi:nil in	xsi:nil 无效于
-items	条目
+items	项
 its definition comes once from epsg.io.	其定义仅从 epsg.io 获取一次。
 jackknife angle at full lock	满打方向时的折叠角
 kerb	路缘石
@@ -904,7 +904,7 @@ kind of request missing (orientatie, graaf or calamiteit)	缺少申请类型（o
 lane	车道
 lanes (top surface only; the assembly has no layer build-up)	车道（仅顶面；该部件没有分层构造）
 layer	图层
-layers	图层
+layers	个图层
 left	左
 length	长度
 length profile	长度纵断面
@@ -912,7 +912,7 @@ lies (partly) outside the Netherlands (RD)	位于荷兰（RD）范围之外（�
 line	线
 line 3	3 号线
 line 5	5 号线
-lines	线
+lines	条线
 linetype	线型
 lineweight	线宽
 loading	加载中
@@ -1026,7 +1026,7 @@ not restored	未恢复
 nothing selected in the drawing	图形中没有选中对象
 nothing to export (empty drawing, selection or filter)	没有可导出的内容（图形、选择集或过滤为空）
 nothing to export: no survey points, TINs, alignments or corridors (in the selection)	没有可导出的内容：没有测量点、TIN、线形或廊道（在选择集中）
-objects	对象
+objects	个对象
 objects without a layer rule: on a layer named after them.	没有图层规则的对象：放在以对象命名的图层上。
 obstacle in plan	平面障碍物
 on layer	在图层
@@ -1056,7 +1056,7 @@ plan	平面图
 plan features downloaded; ready to place.	规划要素已下载；可以放置了。
 plans found at the project location. Choose a plan.	个规划位于项目位置。请选择一个规划。
 point spacing	点间距
-points	点
+points	个点
 points count from 1	点从 1 开始计数
 points is too many: choose a spacing larger than	点数过多：请选择大于
 points; the maximum is	个点；上限为
@@ -1194,7 +1194,7 @@ this area needs zoom level	该范围需要缩放级别
 tighter than the design turning radius of	小于设计转弯半径
 tile URL must contain {z}, {x} and {y}	瓦片 URL 必须包含 {z}、{x} 和 {y}
 tile URL without {z}, {x} and {y}	瓦片 URL 缺少 {z}、{x} 和 {y}
-tiles	瓦片
+tiles	块瓦片
 too few coordinates in	坐标过少于
 too few cross sections with a design height	带设计高程的横断面太少
 too few manhole numbers	检查井编号过少
@@ -1226,7 +1226,7 @@ unterminated quoted field starting on line	引号字段未闭合，起始于第
 unterminated string	字符串未闭合
 up	升高
 vehicle	车辆
-vehicles	车辆
+vehicles	辆车
 vehicles in the catalogue	目录中的车辆
 version	版本
 vertical	垂直
